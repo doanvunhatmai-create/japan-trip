@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F2EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nhật Bản">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADAAgMAAAAvsoSUAAAACVBMVEX28urCQS0lNFoZ6M8NAAABmUlEQVR42u2Zu23DMBCGRUJqUrFIlsgUHEGFEaTMKB4lZRCn8AicIks4Bas0IsIUSgxbd+RPQzQEC+eGPvv/eA8+RNrqvbnspRsBBBBAAAEEEGA1QMt/fHCN2lzgYeeaJu7KgcPYfJQCgxvbuC8EjrqhDBgYNAvsWTYNxFPDFQBfSSMBuKQ7HhiSCSUAf24GCLhMCTgggg4IEECIBJh+T3rQIAISowYpkC7mrulAFT4LeAqELEBn5zStmTlETuJqegicxNf04DlJqOnBcZK45AMl8hq3YEiB1/hVP9g9rwly/BHg6oApOEiuLunEMdksGJLiNXbJslpOomp6MPgSM9NDCwd6rgcFx232wFk0DFPAwKuhhhdHU3eJKlQk4sGCnAlg0HVYo+uyAYACKdAqWdCBBiG0EOjOzR5vAjY/LhS4TxoJQOVnLzOX+mRCCaDLpMzP1j7jgAW6v8hVX7q3PozNBm5rT5MfXP7fPG7lcHLzgJr+H/e5vXs9Gt8v+k2qdAMD9/PMSE4XqJRVFtAVk5apIYAAAqwe+AUX1UuSmBSBLQAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAACVBMVEX28urCQS0lNFoZ6M8NAAABeElEQVR42u2ZMU7EMBBFZ6zQULkI9/ERKBA1R9mjUKJVCo6QU+wl2MIVDZGGilVij78XORARZpsdr15+/Mfj2N7wkb7xcWS00UYbbbTR+6A77UcZiO7CldoyENHbeB0tA1EBV+hz8g1pGdMA0WclKtIzxVzclaUV8Yye60mNluKlGj0tWrFCvy5aH5gW4CKnp4SOkI7QRkqPMEVNcycbjuRmDppMjThoMr2+pd95/cta2qIAY5GeFDpu8hyMCjCtpK09+mQLl6IS487WtEkloq3zRjfQ6j6I/M5cskqELfqtbS95JW1f2+j+msuuUlRLmiuD09TvgNPdpO0r5wpXOXN4QDNOSdtYBpiSlPb48OTw0cpDmqHJzOX9onVTqdgO2nAwCaE2GwIarIzuC7FOc9DC4sj3ZWmFvijm0lpV9UVpjeYHItKP0Tz71/l0UMv0aCv336A5eYNwOtw+f8XvT+7FMviT+X6EM8cy+H/rm+3NntFGG70J/QmUuEu3LpAFJAAAAABJRU5ErkJggg==">
+<title>Nhật Bản 2026</title>
+<style>
+:root{
+--bg:#F6F2EA; --card:#FFFFFF; --ink:#1E1C1A; --ink2:#6B655D; --ink3:#9C958B;
+--line:#E7E0D4; --soft:#EFE9DE; --accent:#C2412D; --accent-soft:#F7E3DE;
+--indigo:#25345A; --indigo-soft:#E3E7F1; --ok:#2F7A4E; --ok-soft:#E1F0E6;
+--warn:#9A6408; --warn-soft:#FBEFD5; --err:#A62B2B; --err-soft:#F8E1E1;
+--r:14px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,select,textarea{font:inherit;color:var(--ink)}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding:calc(var(--safe-t) + 0px) 0 calc(76px + var(--safe-b))}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(var(--safe-t) + 12px) 18px 10px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:19px;font-weight:650;margin:0;flex:1;letter-spacing:-.2px}
+header.top h1 small{display:block;font-size:12px;font-weight:450;color:var(--ink2);letter-spacing:0}
+.net{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.dot.off{background:var(--ink3)} .dot.pend{background:var(--warn)} .dot.spin{background:var(--indigo);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.iconbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{padding:2px 16px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.sec{font-size:13px;font-weight:600;color:var(--ink2);text-transform:none;margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:center}
+.sec a,.link{color:var(--accent);font-weight:550;font-size:13px;cursor:pointer}
+.hero{background:var(--indigo);color:#fff;border:0;padding:18px}
+.hero .k{font-size:13px;opacity:.75}
+.hero .big{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.15;margin:2px 0 4px}
+.hero .sub{font-size:14px;opacity:.88}
+.hero .route{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.hero .route span{font-size:12px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--soft);border-radius:12px;padding:11px 13px}
+.stat .l{font-size:12px;color:var(--ink2)} .stat .v{font-size:19px;font-weight:650;letter-spacing:-.3px}
+.stat .s{font-size:12px;color:var(--ink3)}
+.bar{height:7px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar.ok>i{background:var(--ok)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:550;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--soft);color:var(--ink2)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.err{background:var(--err-soft);color:var(--err)} .pill.ind{background:var(--indigo-soft);color:var(--indigo)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.row{display:flex;align-items:flex-start;gap:12px}
+.muted{color:var(--ink2)} .faint{color:var(--ink3)} .small{font-size:13px} .tiny{font-size:12px}
+.title{font-weight:600;font-size:15.5px;line-height:1.35}
+.next{border:1.5px solid var(--accent);}
+.next .when{font-size:12px;font-weight:650;color:var(--accent);text-transform:uppercase;letter-spacing:.4px}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:8px 13px;font-size:14px;font-weight:550;background:var(--soft)}
+.btn.pri{background:var(--accent);color:#fff} .btn.ind{background:var(--indigo);color:#fff}
+.btn.danger{color:var(--err);background:var(--err-soft)}
+.btn svg.i{width:17px;height:17px}
+.list .li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.list .li:first-child{border-top:0;padding-top:2px}
+.chk{width:24px;height:24px;border-radius:7px;border:1.6px solid var(--ink3);display:grid;place-items:center;flex:none;margin-top:1px;background:#fff}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk svg.i{width:15px;height:15px;stroke-width:2.6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;margin:0 -16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-width:64px;text-align:center;border-radius:12px;padding:7px 8px;background:var(--card);border:1px solid var(--line);line-height:1.2}
+.chip b{display:block;font-size:15px} .chip span{font-size:11px;color:var(--ink2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)} .chip.on span{color:#d9d4cc}
+.chip.today{border-color:var(--accent)}
+.dayhead .city{font-size:21px;font-weight:700;letter-spacing:-.3px}
+.tl{position:relative;padding-left:0}
+.it{display:grid;grid-template-columns:54px 1fr;gap:10px;margin-bottom:10px}
+.it .t{font-size:12.5px;font-weight:600;color:var(--ink2);padding-top:14px;text-align:right;line-height:1.25;word-break:break-word}
+.it .c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;cursor:pointer}
+.it.done .c{background:#FBFAF7}
+.it.done .title{color:var(--ink2)}
+.it.tmp .c{border-style:dashed}
+.ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--ink2)}
+.ic svg.i{width:17px;height:17px}
+.ic.move{background:var(--indigo-soft);color:var(--indigo)} .ic.food{background:var(--warn-soft);color:var(--warn)}
+.ic.see{background:var(--accent-soft);color:var(--accent)} .ic.shop{background:#EEE6F5;color:#6A3F8F} .ic.stay{background:var(--ok-soft);color:var(--ok)}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.amt{font-size:12.5px;color:var(--ink2)}
+.amt b{color:var(--ink);font-weight:600}
+.detail{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px}
+.detail .nl{margin:0 0 5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin-top:6px}
+.kv dt{color:var(--ink2)} .kv dd{margin:0;text-align:right;font-weight:550}
+.seg{display:flex;background:var(--soft);border-radius:11px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;padding:7px;border-radius:9px;font-weight:550;font-size:14px;color:var(--ink2)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--safe-b))}
+nav.tabs .in{max-width:560px;margin:0 auto;display:flex}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--ink3);padding:4px 0;font-weight:550}
+nav.tabs button.on{color:var(--accent)}
+nav.tabs svg.i{width:23px;height:23px}
+.fab{position:fixed;right:max(18px,calc(50% - 262px));bottom:calc(84px + var(--safe-b));z-index:25;width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(194,65,45,.35)}
+.fab svg.i{width:26px;height:26px;stroke-width:2.2}
+.mask{position:fixed;inset:0;background:rgba(20,18,15,.42);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:10px 18px calc(18px + var(--safe-b));animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.sheet h2{font-size:18px;margin:0 0 12px}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:0 0 5px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;outline:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--indigo)}
+.f textarea{min-height:84px;resize:vertical}
+.f .hint{font-size:12px;color:var(--ink3);margin-top:4px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + var(--safe-b));z-index:60;background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.2);animation:fade .2s}
+.toast.err{background:var(--err)} .toast.warn{background:#6d4b0d}
+.empty{text-align:center;padding:40px 20px;color:var(--ink2)}
+.empty svg.i{width:40px;height:40px;color:var(--ink3);margin-bottom:8px}
+.conv{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.conv input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;background:var(--card)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:first-child td{border-top:0}
+.tbl td.n{text-align:right;white-space:nowrap;font-weight:550}
+.banner{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 13px;font-size:13.5px;margin-bottom:12px;display:flex;gap:8px;align-items:flex-start}
+.banner.ind{background:var(--indigo-soft);color:var(--indigo)}
+a.plain{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<h1 id="hTitle">Nhật Bản 2026<small id="hSub"></small></h1>
+<button class="net" id="netBtn" aria-label="Đồng bộ"><span class="dot" id="netDot"></span><span id="netTxt">…</span></button>
+<button class="iconbtn" id="setBtn" aria-label="Cài đặt"></button>
+</header>
+<main id="view"></main>
+</div>
+<button class="fab" id="fab" aria-label="Thêm chi tiêu"></button>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
+<div id="overlay"></div>
+<div id="toastBox"></div>
+<script>
+'use strict';
+/* ---------- Icons ---------- */
+const P = {
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+list:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M7 13h4M7 17h7"/>',
+ticket:'<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
+wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6V5a1 1 0 0 1 1-1h10"/>',
+checks:'<path d="m4 7 2 2 4-4"/><path d="M13 7h7"/><path d="m4 15 2 2 4-4"/><path d="M13 15h7"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
+food:'<path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4"/>',
+see:'<path d="M3 8h18M5 8l1-3h12l1 3"/><path d="M7 8v13M17 8v13"/><path d="M5 12h14"/>',
+shop:'<path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+bed:'<path d="M3 18V6M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="10.5" r="1.6"/>',
+plane:'<path d="M10.5 3.5 13 10l6 2.2a1.5 1.5 0 0 1 0 2.8L13 17l-2.5 3.5h-2l1-5L5 14l-1.5 2h-2L3 12l-1.5-4h2L5 10l4.5-1.5-1-5Z"/>',
+dot:'<circle cx="12" cy="12" r="3"/>',
+map:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+sync:'<path d="M20 12a8 8 0 0 1-14.3 5M4 12A8 8 0 0 1 18.3 7"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/>',
+cloudOff:'<path d="M3 3l18 18"/><path d="M8 7.5A6 6 0 0 1 17.6 10 4 4 0 0 1 20 17M17 19H7a4.5 4.5 0 0 1-1.6-8.7"/>',
+alert:'<path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17v.5"/>',
+swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>'
+};
+const I = (n, cls) => `<svg class="i ${cls||''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.dot}</svg>`;
+/* ---------- State ---------- */
+const LS = { data:'jt_data', pending:'jt_pending', cfg:'jt_cfg', sync:'jt_sync', ui:'jt_ui' };
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
+const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ toast('Bộ nhớ máy đầy, không lưu được dữ liệu offline','err'); } };
+const S = {
+data: load(LS.data), pending: load(LS.pending) || [], cfg: load(LS.cfg) || {},
+lastSync: load(LS.sync), syncing: false, lastErr: '',
+ui: Object.assign({ view:'home', day:null, staySeg:'hotel', hideDone:false }, load(LS.ui) || {}),
+open: {}
+};
+const saveUi = () => save(LS.ui, { view:S.ui.view, day:S.ui.day, staySeg:S.ui.staySeg, hideDone:S.ui.hideDone });
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const vnd = n => n == null || n === '' || isNaN(n) ? '—' : Math.round(n).toLocaleString('vi-VN') + ' đ';
+const shortV = n => { if (n == null || isNaN(n)) return '—'; const a = Math.abs(n);
+if (a >= 1e6) return (n/1e6).toFixed(a >= 1e8 ? 0 : 1).replace('.', ',').replace(/,0$/,'') + ' tr';
+if (a >= 1e3) return Math.round(n/1e3) + 'k'; return Math.round(n) + ' đ'; };
+const rate = () => (S.data && S.data.budget && S.data.budget.rate) || 162;
+const yen = n => n == null || isNaN(n) ? '' : '¥' + Math.round(n / rate()).toLocaleString('en-US');
+const pad = n => String(n).padStart(2,'0');
+const isoOf = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+const todayISO = () => S.cfg.simDate || isoOf(new Date());
+const nowMin = () => { if (S.cfg.simDate) return S.cfg.simTime != null ? S.cfg.simTime : 9*60; const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+const dmy = iso => iso ? iso.slice(8,10) + '/' + iso.slice(5,7) : '';
+const daysBetween = (a,b) => Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00')) / 864e5);
+const lines = t => String(t||'').split(/\s*\|\s*|\n+/).filter(Boolean);
+const isDone = s => /hoàn thành|xong/i.test(s||'');
+const isBooked = s => /đã đặt|hoàn thành|đã mua|đã có/i.test(s||'');
+function statusPill(s){
+if (!s) return '';
+const c = /hoàn thành|xong/i.test(s) ? 'ok' : /đã đặt|đã mua/i.test(s) ? 'ind' : /chưa|cần/i.test(s) ? 'warn' : /tại chỗ/i.test(s) ? '' : '';
+return `<span class="pill ${c}">${esc(s)}</span>`;
+}
+function catIcon(cat, transport){
+const c = (cat||'').toLowerCase(), t = (transport||'').toLowerCase();
+if (/di chuyển/.test(c)) return /máy bay/.test(t) ? ['plane','move'] : ['train','move'];
+if (/ăn/.test(c)) return ['food','food'];
+if (/mua/.test(c)) return ['shop','shop'];
+if (/chỗ ở|khách sạn/.test(c)) return ['bed','stay'];
+if (/tham quan|vé/.test(c)) return ['see','see'];
+return ['dot',''];
+}
+function startMin(t){
+t = String(t||'').toLowerCase();
+let m = t.match(/(\d{1,2})\s*[:h]\s*(\d{2})/); if (m) return +m[1]*60 + +m[2];
+m = t.match(/(\d{1,2})\s*h\b/); if (m) return +m[1]*60;
+if (/sáng/.test(t)) return 8*60; if (/trưa/.test(t)) return 12*60; if (/chiều/.test(t)) return 14*60;
+if (/tối/.test(t)) return 18*60+30; if (/đêm/.test(t)) return 21*60;
+return null;
+}
+function mapsUrl(place){
+const q = String(place||'').split(/[:(|;]/)[0].replace(/→.*/,'').trim();
+return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ' Japan');
+}
+function toast(msg, kind){
+const b = $('#toastBox'); b.innerHTML = `<div class="toast ${kind||''}">${esc(msg)}</div>`;
+clearTimeout(toast.t); toast.t = setTimeout(() => b.innerHTML = '', kind === 'err' ? 6000 : 2600);
+}
+/* ---------- Data access ---------- */
+const D = () => S.data;
+function tripDays(){
+const d = D(); if (!d) return [];
+const ov = (d.overview && d.overview.days) || [];
+if (ov.length) return ov;
+const seen = {}; (d.itin.rows||[]).forEach(r => { if (!seen[r.day]) seen[r.day] = { n:r.day, date:'', weekday:'', city:r.city, highlights:'', transport:'' }; });
+return Object.values(seen);
+}
+const rowsOfDay = n => (D().itin.rows || []).filter(r => r.day === n);
+function phase(){
+const days = tripDays(), t = todayISO();
+if (!days.length || !days[0].date) return { p:'unknown' };
+const first = days[0].date, last = days[days.length-1].date;
+if (t < first) return { p:'before', left: daysBetween(t, first) };
+if (t > last) return { p:'after' };
+return { p:'during', day: days.find(x => x.date === t) || days[0] };
+}
+function hotelFor(iso){ return ((D().stay||{}).hotels||[]).find(h => h.checkin && h.checkout && h.checkin <= iso && iso < h.checkout); }
+function spentOf(r){ return (r.actual||0) + (isDone(r.status) ? (r.suica||0) : 0); }
+/* ---------- Ops (offline queue) ---------- */
+const LIST = { itin: d => d.itin.rows, hotel: d => d.stay.hotels, transport: d => d.stay.transport, check: d => d.check.items };
+const KEY = { itin:'place', hotel:'city', transport:'leg', check:'task' };
+function findItem(d, sheet, row, match){
+const list = LIST[sheet](d) || [];
+return list.find(x => x.row === row && (match == null || x[KEY[sheet]] === match))
+|| list.find(x => match != null && x[KEY[sheet]] === match)
+|| list.find(x => x.row === row);
+}
+function applyLocal(d, op){
+if (!d) return;
+if (op.type === 'set') { const it = findItem(d, op.sheet, op.row, op.match); if (it) Object.assign(it, op.values); }
+else if (op.type === 'addItin') {
+const rows = d.itin.rows; let idx = -1; rows.forEach((r,i) => { if (r.day === op.day) idx = i; });
+const base = rows[idx] || {};
+rows.splice(idx + 1, 0, Object.assign({ row:'tmp-'+op.id, day:op.day, first:false, dateLabel:base.dateLabel, city:base.city,
+time:'', place:'', cat:'', transport:'', note:'', plan:null, actual:null, status:'', jpy:'', suica:null, tmp:true }, op.values));
+} else if (op.type === 'delItin') {
+d.itin.rows = d.itin.rows.filter(r => !(r.row === op.row || (op.match != null && r.place === op.match && r.day === op.day)));
+}
+}
+function commit(op){
+op.id = uid(); op.at = Date.now();
+applyLocal(S.data, op); S.pending.push(op);
+save(LS.data, S.data); save(LS.pending, S.pending);
+render(); sync();
+}
+function editTmp(row, values){
+const id = String(row).slice(4); const op = S.pending.find(o => o.id === id);
+if (op) Object.assign(op.values, values);
+const r = S.data.itin.rows.find(x => x.row === row); if (r) Object.assign(r, values);
+save(LS.data, S.data); save(LS.pending, S.pending); render(); sync();
+}
+function deleteTmp(row){
+const id = String(row).slice(4);
+S.pending = S.pending.filter(o => o.id !== id);
+S.data.itin.rows = S.data.itin.rows.filter(x => x.row !== row);
+save(LS.data, S.data); save(LS.pending, S.pending); render();
+}
+function setField(sheet, item, values){
+if (item.tmp) return editTmp(item.row, values);
+commit({ type:'set', sheet, row:item.row, match:item[KEY[sheet]], values });
+}
+/* ---------- Sync ---------- */
+async function api(ops){
+const r = await fetch(S.cfg.url, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+body: JSON.stringify({ token:S.cfg.token, ops }), redirect:'follow', cache:'no-store' });
+const j = await r.json();
+return j;
+}
+async function sync(manual){
+if (S.syncing) return;
+if (!S.cfg.url || !S.cfg.token) { if (manual) openSettings(); return; }
+if (!navigator.onLine) { if (manual) toast('Đang offline – thay đổi sẽ tự lưu khi có mạng','warn'); renderNet(); return; }
+S.syncing = true; renderNet();
+const batch = S.pending.slice();
+let again = false;
+try {
+const j = await api(batch);
+if (j.error && !j.data && !j.results) throw new Error(j.error);
+const ids = new Set(batch.map(o => o.id));
+S.pending = S.pending.filter(o => !ids.has(o.id));
+const errs = (j.results || []).filter(x => !x.ok);
+if (j.data) {
+S.data = j.data; S.pending.forEach(o => applyLocal(S.data, o));
+save(LS.data, S.data); S.lastSync = Date.now(); save(LS.sync, S.lastSync);
+}
+save(LS.pending, S.pending);
+S.lastErr = errs.length ? errs.map(e => e.error).join('; ') : (j.ok ? '' : (j.error||''));
+if (errs.length) toast('Không lưu được: ' + S.lastErr, 'err');
+else if (!j.ok) toast(j.error, 'err');
+else if (batch.length) toast('Đã lưu vào Google Sheet');
+else if (manual) toast('Đã cập nhật dữ liệu mới nhất');
+again = S.pending.length > 0;
+} catch (e) {
+S.lastErr = String(e.message || e);
+if (manual || batch.length) toast(/token|mã truy cập/i.test(S.lastErr) ? S.lastErr : 'Chưa kết nối được Google Sheet – sẽ thử lại', 'warn');
+} finally {
+S.syncing = false; render();
+if (again) setTimeout(sync, 400);
+}
+}
+/* ---------- Render shell ---------- */
+const TABS = [['home','Hôm nay','home'],['plan','Lịch trình','list'],['stay','Đặt chỗ','ticket'],['money','Chi tiêu','wallet'],['todo','Việc cần làm','checks']];
+function renderTabs(){
+$('#tabs').innerHTML = TABS.map(([k,l,ic]) => `<button data-tab="${k}" class="${S.ui.view===k?'on':''}">${I(ic)}${l}</button>`).join('');
+}
+function renderNet(){
+const dot = $('#netDot'), txt = $('#netTxt');
+dot.className = 'dot';
+if (S.syncing) { dot.classList.add('spin'); txt.textContent = 'Đang lưu'; }
+else if (!navigator.onLine) { dot.classList.add('off'); txt.textContent = S.pending.length ? `Offline · ${S.pending.length} chờ` : 'Offline'; }
+else if (S.pending.length) { dot.classList.add('pend'); txt.textContent = `${S.pending.length} chờ lưu`; }
+else if (!S.cfg.url) { dot.classList.add('off'); txt.textContent = 'Chưa kết nối'; }
+else txt.textContent = S.lastSync ? 'Đã đồng bộ' : 'Online';
+}
+function render(){
+renderTabs(); renderNet();
+const v = $('#view');
+$('#fab').style.display = S.data && (S.ui.view === 'home' || S.ui.view === 'money') ? '' : 'none';
+if (!S.data) { v.innerHTML = viewWelcome(); $('#hSub').textContent = ''; return; }
+const ph = phase();
+$('#hSub').textContent = ph.p === 'during' ? `Ngày ${ph.day.n}/${tripDays().length} · ${ph.day.city}` : ph.p === 'before' ? `Còn ${ph.left} ngày nữa` : '';
+const fn = { home:viewHome, plan:viewPlan, stay:viewStay, money:viewMoney, todo:viewTodo }[S.ui.view] || viewHome;
+v.innerHTML = fn();
+if (S.ui.view === 'plan') { const on = v.querySelector('.chip.on'); if (on) on.scrollIntoView({ inline:'center', block:'nearest' }); }
+}
+function viewWelcome(){
+return `<div class="empty">${I('cloudOff')}<div class="title">Chưa có dữ liệu trên máy</div>
+<p class="small">Kết nối với Google Sheet một lần. Sau đó app lưu toàn bộ dữ liệu trên máy, không có mạng vẫn xem được.</p>
+<button class="btn pri" data-act="settings">Kết nối Google Sheet</button></div>`;
+}
+/* ---------- Home (kiểu B) ---------- */
+function viewHome(){
+const ph = phase(), days = tripDays(), d = D();
+let h = '';
+if (S.lastErr && S.pending.length) h += `<div class="banner">${I('alert')}<div>${esc(S.lastErr)}</div></div>`;
+if (ph.p === 'before') {
+const first = days[0], last = days[days.length-1];
+const cities = []; days.forEach(x => String(x.city).split(/→|⇄|\/|–| - /).forEach(c => { c = c.trim(); if (c && /^[A-ZĐ]/.test(c) && c.split(' ').length <= 3 && !cities.includes(c) && !/hà nội|tp\.?hcm/i.test(c)) cities.push(c); }));
+h += `<div class="card hero"><div class="k">Chuyến đi Nhật Bản bắt đầu sau</div><div class="big">${ph.left} ngày</div>
+<div class="sub">${dmy(first.date)} → ${dmy(last.date)} · ${days.length} ngày · 2 người</div>
+<div class="route">${cities.map(c => `<span>${esc(c)}</span>`).join('')}</div></div>`;
+h += budgetCard();
+h += attentionCard();
+h += todoPreview();
+h += dayPreview(first, 'Ngày đầu tiên');
+} else if (ph.p === 'during') {
+const day = ph.day, rows = rowsOfDay(day.n);
+h += `<div class="card hero"><div class="k">Hôm nay · ${esc(day.weekday)} ${dmy(day.date)}</div><div class="big">${esc(day.city)}</div>
+<div class="sub">${esc(day.highlights)}</div></div>`;
+h += nextCard(rows);
+const todaySpent = rows.reduce((a,r) => a + spentOf(r), 0), todayPlan = rows.reduce((a,r) => a + (r.plan||0), 0);
+const t = d.budget.total || {};
+h += `<div class="grid2"><div class="stat"><div class="l">Hôm nay đã chi</div><div class="v">${shortV(todaySpent)}</div><div class="s">dự kiến ${shortV(todayPlan)} · ${yen(todaySpent)}</div></div>
+<div class="stat"><div class="l">Ngân sách còn lại</div><div class="v">${shortV(t.remain)}</div><div class="s">đã dùng ${esc(t.pct||'')}</div></div></div>`;
+h += hotelCard(day.date);
+h += dayPreview(day, 'Lịch hôm nay', true);
+const nd = days.find(x => x.n === day.n + 1);
+if (nd) h += `<div class="sec">Ngày mai</div><div class="card"><div class="title">${esc(nd.city)}</div><div class="small muted">${esc(nd.highlights)}</div><div class="tiny faint" style="margin-top:4px">${esc(nd.transport)}</div></div>`;
+} else if (ph.p === 'after') {
+const t = d.budget.total || {};
+h += `<div class="card hero"><div class="k">Chuyến đi đã kết thúc</div><div class="big">お疲れさま!</div><div class="sub">Tổng đã chi ${vnd(t.spent)}</div></div>`;
+h += budgetCard();
+} else {
+h += dayPreview(days[0], 'Ngày đầu tiên');
+}
+return h;
+}
+function budgetCard(){
+const t = D().budget.total; if (!t) return '';
+const p = t.plan ? Math.min(100, Math.round((t.spent||0) / t.plan * 100)) : 0;
+return `<div class="sec">Ngân sách <a data-tab="money">Chi tiết</a></div>
+<div class="grid2"><div class="stat"><div class="l">Đã chi</div><div class="v">${shortV(t.spent)}</div><div class="s">trên ${shortV(t.plan)}</div></div>
+<div class="stat"><div class="l">Còn lại</div><div class="v">${shortV(t.remain)}</div><div class="s">${yen(t.remain)}</div></div></div>
+<div class="bar" style="margin:-4px 2px 4px"><i style="width:${p}%"></i></div>`;
+}
+function attentionCard(){
+const st = D().stay || {};
+const items = [];
+(st.hotels||[]).filter(x => !isBooked(x.status)).forEach(x => items.push({ t:`Khách sạn ${x.city}`, s:x.status, sub:dmy(x.checkin) }));
+(st.transport||[]).filter(x => /chưa/i.test(x.status||'')).forEach(x => items.push({ t:x.leg, s:x.status, sub:(x.dateLabel||dmy(x.date)) + ' · ' + lines(x.note)[0] }));
+if (!items.length) return '';
+return `<div class="sec">Cần đặt / mua trước <a data-tab="stay">Đặt chỗ</a></div><div class="card list">${items.map(x =>
+`<div class="li"><div class="ic" style="background:var(--warn-soft);color:var(--warn)">${I('alert')}</div><div style="flex:1;min-width:0"><div class="title" style="font-size:14.5px">${esc(x.t)}</div><div class="tiny muted clamp">${esc(x.sub||'')}</div></div>${statusPill(x.s)}</div>`).join('')}</div>`;
+}
+function todoPreview(){
+const items = (D().check.items||[]).filter(x => !isDone(x.status));
+if (!items.length) return `<div class="sec">Việc cần làm</div><div class="card small muted">Đã xong hết việc chuẩn bị.</div>`;
+return `<div class="sec">Việc cần làm (${items.length}) <a data-tab="todo">Tất cả</a></div><div class="card list">${items.slice(0,4).map(todoRow).join('')}</div>`;
+}
+function dayPreview(day, label, full){
+if (!day) return '';
+const rows = rowsOfDay(day.n); const show = full ? rows : rows.slice(0,4);
+return `<div class="sec">${esc(label)} <a data-goday="${day.n}">Mở lịch</a></div><div class="card list">${show.map(r => {
+const [ic,cl] = catIcon(r.cat, r.transport);
+return `<div class="li" data-goday="${day.n}"><div class="ic ${cl}">${I(ic)}</div><div style="flex:1;min-width:0"><div class="tiny muted">${esc(r.time)}</div><div class="small clamp ${isDone(r.status)?'faint':''}">${esc(r.place)}</div></div>${isDone(r.status)?`<span class="pill ok">${I('check')}</span>`:''}</div>`; }).join('')}
+${!full && rows.length > show.length ? `<div class="li tiny muted" data-goday="${day.n}">+ ${rows.length - show.length} hoạt động khác</div>` : ''}</div>`;
+}
+function nextCard(rows){
+const now = nowMin();
+const timed = rows.map(r => ({ r, m:startMin(r.time) }));
+let nx = timed.find(x => !isDone(x.r.status) && x.m != null && x.m >= now - 20) || timed.find(x => !isDone(x.r.status));
+if (!nx) return `<div class="card"><div class="title">Đã xong lịch hôm nay</div><div class="small muted">Nghỉ ngơi thôi.</div></div>`;
+const r = nx.r, [ic,cl] = catIcon(r.cat, r.transport);
+return `<div class="card next"><div class="when">Tiếp theo · ${esc(r.time || '')}</div>
+<div class="row" style="margin-top:6px"><div class="ic ${cl}">${I(ic)}</div><div style="flex:1;min-width:0"><div class="title">${esc(r.place)}</div>
+${r.transport ? `<div class="small muted" style="margin-top:3px">${esc(r.transport)}</div>` : ''}
+${r.note ? `<div class="small" style="margin-top:6px">${lines(r.note).slice(0,3).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}</div>` : ''}</div></div>
+<div class="btns"><button class="btn pri" data-done="${esc(r.row)}">${I('check')}Xong</button><a class="btn plain" href="${mapsUrl(r.place)}" target="_blank" rel="noopener">${I('map')}Chỉ đường</a><button class="btn" data-goday="${r.day}">Cả ngày</button></div></div>`;
+}
+function hotelCard(iso){
+const h = hotelFor(iso);
+if (!h) return '';
+const name = lines(h.name)[0] || h.city;
+return `<div class="sec">Tối nay ngủ ở</div><div class="card"><div class="row"><div class="ic stay">${I('bed')}</div><div style="flex:1;min-width:0">
+<div class="title">${esc(name)}</div><div class="small muted">${esc(h.city)} · ${dmy(h.checkin)} → ${dmy(h.checkout)}</div>
+${lines(h.name).slice(1).concat(lines(h.note)).slice(0,4).map(l => `<div class="tiny" style="margin-top:4px">• ${esc(l)}</div>`).join('')}</div></div>
+<div class="btns"><a class="btn plain" href="${mapsUrl(name)}" target="_blank" rel="noopener">${I('map')}Chỉ đường</a><button class="btn" data-tab="stay">Chi tiết</button></div></div>`;
+}
+/* ---------- Lịch trình (kiểu A) ---------- */
+function viewPlan(){
+const days = tripDays(); if (!days.length) return '<div class="empty">Chưa có lịch trình</div>';
+const t = todayISO();
+if (!S.ui.day || !days.find(x => x.n === S.ui.day)) { const ph = phase(); S.ui.day = ph.p === 'during' ? ph.day.n : days[0].n; }
+const day = days.find(x => x.n === S.ui.day);
+const rows = rowsOfDay(day.n);
+const plan = rows.reduce((a,r) => a + (r.plan||0), 0), spent = rows.reduce((a,r) => a + spentOf(r), 0);
+const WD = { 'hai':'T2','ba':'T3','tư':'T4','năm':'T5','sáu':'T6','bảy':'T7','chủ':'CN' };
+let h = `<div class="chips">${days.map(x => { const w = (x.weekday||'').toLowerCase().replace('thứ ','').split(/[ (]/)[0]; const wd = WD[w] || '';
+return `<button class="chip ${x.n===day.n?'on':''} ${x.date===t?'today':''}" data-day="${x.n}"><span>${esc(wd)}</span><b>${x.date ? dmy(x.date) : x.n}</b><span>Ngày ${x.n}</span></button>`; }).join('')}</div>`;
+h += `<div class="card dayhead"><div class="tiny muted">Ngày ${day.n} · ${esc(day.weekday)} ${dmy(day.date)}${day.date===t?' · <b style="color:var(--accent)">Hôm nay</b>':''}</div>
+<div class="city">${esc(day.city)}</div>${day.highlights ? `<div class="small" style="margin-top:4px">${esc(day.highlights)}</div>` : ''}
+${day.transport ? `<div class="tiny muted" style="margin-top:6px">${I('train','')} ${esc(day.transport)}</div>` : ''}
+<div class="kv" style="margin-top:10px"><dt>Dự kiến</dt><dd>${vnd(plan)} <span class="faint">${yen(plan)}</span></dd><dt>Đã chi</dt><dd>${vnd(spent)}</dd></div></div>`;
+h += `<div class="tl">${rows.map(itemCard).join('')}</div>`;
+h += `<button class="btn" style="width:100%;justify-content:center;padding:12px" data-add="${day.n}">${I('plus')}Thêm hoạt động vào ngày ${day.n}</button>`;
+return h;
+}
+function itemCard(r){
+const [ic,cl] = catIcon(r.cat, r.transport), done = isDone(r.status), open = S.open[r.row];
+const amt = [];
+if (r.plan) amt.push(`Dự kiến <b>${shortV(r.plan)}</b>`);
+if (r.actual) amt.push(`Thực tế <b>${shortV(r.actual)}</b>`);
+if (r.suica) amt.push(`Suica <b>${shortV(r.suica)}</b>`);
+return `<div class="it ${done?'done':''} ${r.tmp?'tmp':''}"><div class="t">${esc(r.time)}</div>
+<div class="c" data-open="${esc(r.row)}"><div class="row"><div class="ic ${cl}">${I(ic)}</div><div style="flex:1;min-width:0">
+<div class="title ${open?'':'clamp'}">${esc(r.place || '(chưa đặt tên)')}</div>
+<div class="meta">${r.cat?`<span class="pill">${esc(r.cat)}</span>`:''}${statusPill(r.status)}${r.tmp?'<span class="pill warn">Chờ lưu</span>':''}</div>
+${r.transport && !open ? `<div class="tiny muted clamp" style="margin-top:5px">${esc(r.transport)}</div>` : ''}
+${amt.length ? `<div class="amt" style="margin-top:5px">${amt.join(' · ')}</div>` : ''}
+</div><button class="chk ${done?'on':''}" data-done="${esc(r.row)}" aria-label="Đánh dấu hoàn thành">${done?I('check'):''}</button></div>
+${open ? `<div class="detail">
+${r.transport ? `<div class="nl"><span class="muted">Di chuyển:</span> ${esc(r.transport)}</div>` : ''}
+${lines(r.note).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}
+<dl class="kv"><dt>Dự kiến</dt><dd>${vnd(r.plan)} <span class="faint">${yen(r.plan)}</span></dd><dt>Thực tế</dt><dd>${vnd(r.actual)}</dd><dt>Trả bằng Suica</dt><dd>${vnd(r.suica)}</dd></dl>
+<div class="btns"><button class="btn ind" data-edit="${esc(r.row)}">${I('edit')}Sửa</button><a class="btn plain" href="${mapsUrl(r.place)}" target="_blank" rel="noopener">${I('map')}Bản đồ</a>
+${!r.first ? `<button class="btn danger" data-del="${esc(r.row)}">${I('trash')}Xoá</button>` : ''}</div></div>` : ''}
+</div></div>`;
+}
+/* ---------- Đặt chỗ ---------- */
+function viewStay(){
+const st = D().stay || {}, seg = S.ui.staySeg;
+let h = `<div class="seg"><button class="${seg==='hotel'?'on':''}" data-seg="hotel">Khách sạn (${(st.hotels||[]).length})</button><button class="${seg==='move'?'on':''}" data-seg="move">Vé di chuyển (${(st.transport||[]).length})</button></div>`;
+if (seg === 'hotel') {
+h += (st.hotels||[]).map(x => { const k = 'h'+x.row, open = S.open[k], nm = lines(x.name);
+return `<div class="card" data-open="${k}" style="cursor:pointer"><div class="row"><div class="ic stay">${I('bed')}</div><div style="flex:1;min-width:0">
+<div class="tiny muted">${esc(x.city)}</div><div class="title">${esc(nm[0] || 'Chưa đặt')}</div>
+<div class="small muted">${dmy(x.checkin)} → ${dmy(x.checkout)} · ${x.nights||''} đêm</div></div>${statusPill(x.status)}</div>
+${open ? `<div class="detail">${nm.slice(1).concat(lines(x.note)).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}
+<dl class="kv"><dt>Dự kiến</dt><dd>${vnd(x.planTotal)}</dd><dt>Thực tế</dt><dd>${vnd(x.actual)} <span class="faint">${esc(x.jpy||'')}</span></dd>${x.pay?`<dt>Thanh toán</dt><dd>${esc(x.pay)}</dd>`:''}</dl>
+<div class="btns"><button class="btn ind" data-edith="${x.row}">${I('edit')}Sửa</button><a class="btn plain" href="${mapsUrl(nm[0]||x.city)}" target="_blank" rel="noopener">${I('map')}Bản đồ</a></div></div>` : ''}</div>`; }).join('');
+} else {
+h += (st.transport||[]).map(x => { const k = 't'+x.row, open = S.open[k];
+return `<div class="card" data-open="${k}" style="cursor:pointer"><div class="row"><div class="ic move">${I(/bay|máy bay/i.test(x.mode)?'plane':'train')}</div><div style="flex:1;min-width:0">
+<div class="tiny muted">${esc(x.dateLabel || dmy(x.date))}</div><div class="title">${esc(x.leg)}</div><div class="small muted ${open?'':'clamp'}">${esc(x.mode)}</div></div>${statusPill(x.status)}</div>
+${open ? `<div class="detail">${lines(x.note).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}
+<dl class="kv"><dt>Giá</dt><dd>${vnd(x.price)} <span class="faint">${esc(x.jpy||'')}</span></dd></dl>
+<div class="btns"><button class="btn ind" data-editt="${x.row}">${I('edit')}Sửa</button></div></div>` : ''}</div>`; }).join('');
+}
+return h;
+}
+/* ---------- Chi tiêu ---------- */
+function viewMoney(){
+const b = D().budget, t = b.total || {}, days = tripDays();
+const suicaDone = D().itin.rows.reduce((a,r) => a + (isDone(r.status) ? (r.suica||0) : 0), 0);
+const suicaPlan = D().itin.rows.reduce((a,r) => a + (r.suica||0), 0);
+let h = `<div class="grid2"><div class="stat"><div class="l">Tổng ngân sách</div><div class="v">${shortV(t.plan)}</div><div class="s">${yen(t.plan)}</div></div>
+<div class="stat"><div class="l">Còn lại</div><div class="v">${shortV(t.remain)}</div><div class="s">đã chi ${shortV(t.spent)} · ${esc(t.pct||'')}</div></div></div>`;
+h += `<div class="sec">Đổi tiền nhanh <span class="faint tiny">1¥ = ${rate().toLocaleString('vi-VN')} đ</span></div>
+<div class="card"><div class="conv"><input id="cvJ" inputmode="decimal" placeholder="¥ 1,000"><span class="muted">${I('swap')}</span><input id="cvV" inputmode="decimal" placeholder="162.000 đ"></div></div>`;
+h += `<div class="sec">Theo hạng mục</div><div class="card">${(b.items||[]).map(x => { const p = x.plan ? Math.min(100, Math.round((x.spent||0)/x.plan*100)) : 0;
+return `<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="row" style="gap:8px"><div style="flex:1;min-width:0" class="small"><b style="font-weight:600">${esc(x.item)}</b></div><div class="small" style="white-space:nowrap">${shortV(x.spent)} <span class="faint">/ ${shortV(x.plan)}</span></div></div>
+<div class="bar ${p>=100?'ok':''}" style="margin-top:5px"><i style="width:${p}%"></i></div></div>`; }).join('').replace('border-top:1px solid var(--line)','')}</div>`;
+h += `<div class="sec">Suica</div><div class="card"><dl class="kv" style="margin:0"><dt>Đã quẹt (dòng hoàn thành)</dt><dd>${vnd(suicaDone)}</dd><dt>Dự kiến cả chuyến</dt><dd>${vnd(suicaPlan)}</dd></dl></div>`;
+h += `<div class="sec">Theo ngày</div><div class="card"><table class="tbl">${days.map(x => { const rs = rowsOfDay(x.n);
+const p = rs.reduce((a,r) => a + (r.plan||0), 0), s = rs.reduce((a,r) => a + spentOf(r), 0);
+return `<tr data-goday="${x.n}"><td><b style="font-weight:600">${dmy(x.date)}</b> <span class="muted">${esc(x.city)}</span></td><td class="n">${shortV(s)}<div class="tiny faint">/ ${shortV(p)}</div></td></tr>`; }).join('')}</table></div>`;
+return h;
+}
+/* ---------- Việc cần làm ---------- */
+function todoRow(x){
+const done = isDone(x.status);
+return `<div class="li"><button class="chk ${done?'on':''}" data-todo="${x.row}" aria-label="Đánh dấu">${done?I('check'):''}</button>
+<div style="flex:1;min-width:0" data-edittodo="${x.row}"><div class="small ${done?'faint':''}" style="font-weight:550">${esc(x.task)}</div>
+${x.due ? `<div class="tiny muted">Hạn: ${esc(x.due)}</div>` : ''}${x.note && !done ? `<div class="tiny faint clamp">${esc(x.note)}</div>` : ''}</div></div>`;
+}
+function viewTodo(){
+const items = D().check.items || [];
+const left = items.filter(x => !isDone(x.status)).length;
+let h = `<div class="row" style="align-items:center;margin:2px 4px 10px"><div style="flex:1" class="small muted">Còn ${left}/${items.length} việc</div>
+<button class="link" data-act="hidedone">${S.ui.hideDone ? 'Hiện việc đã xong' : 'Ẩn việc đã xong'}</button></div>`;
+const groups = []; items.forEach(x => { let g = groups.find(y => y.name === x.group); if (!g) { g = { name:x.group, items:[] }; groups.push(g); } g.items.push(x); });
+groups.forEach(g => { const its = S.ui.hideDone ? g.items.filter(x => !isDone(x.status)) : g.items; if (!its.length) return;
+h += `<div class="sec">${esc(g.name || 'Khác')}</div><div class="card list">${its.map(todoRow).join('')}</div>`; });
+return h;
+}
+/* ---------- Sheets (forms) ---------- */
+function openSheet(title, fields, onSave, extra){
+const f = fields.map(x => {
+const v = x.value == null ? '' : x.value, id = 'f_' + x.k;
+let inp;
+if (x.type === 'select') { const opts = (x.options||[]).slice(); if (v && !opts.includes(v)) opts.unshift(v);
+inp = `<select id="${id}">${x.blank?'<option value=""></option>':''}${opts.map(o => `<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`; }
+else if (x.type === 'textarea') inp = `<textarea id="${id}" placeholder="${esc(x.ph||'')}">${esc(v)}</textarea>`;
+else inp = `<input id="${id}" ${x.type==='number'?'inputmode="numeric"':''} ${x.type==='date'?'type="date"':''} value="${esc(v)}" placeholder="${esc(x.ph||'')}">`;
+return `<div class="f ${x.half?'half':''}"><label for="${id}">${esc(x.label)}</label>${inp}${x.hint?`<div class="hint" id="${id}_h">${esc(x.hint)}</div>`:''}</div>`;
+}).join('');
+$('#overlay').innerHTML = `<div class="mask" id="mask"><div class="sheet" role="dialog" aria-label="${esc(title)}"><div class="grab"></div><h2>${esc(title)}</h2>${extra && extra.top || ''}${f}
+<div class="btns" style="margin-top:4px"><button class="btn pri" id="sv" style="flex:1;justify-content:center;padding:12px">Lưu</button><button class="btn" id="cx" style="padding:12px 18px">Huỷ</button></div>${extra && extra.bottom || ''}</div></div>`;
+const close = () => $('#overlay').innerHTML = '';
+$('#mask').addEventListener('click', e => { if (e.target.id === 'mask') close(); });
+$('#cx').onclick = close;
+fields.filter(x => x.type === 'number').forEach(x => { const el = $('#f_'+x.k), hh = $('#f_'+x.k+'_h'); if (el && hh) { const upd = () => { const n = parseMoney(el.value); hh.textContent = n ? `${vnd(n)} ≈ ${yen(n)}` : (x.hint||''); }; el.addEventListener('input', upd); upd(); } });
+$('#sv').onclick = () => {
+const out = {};
+fields.forEach(x => { const el = $('#f_'+x.k); out[x.k] = x.type === 'number' ? parseMoney(el.value) : el.value.trim(); });
+if (onSave(out) !== false) close();
+};
+if (extra && extra.after) extra.after();
+}
+function parseMoney(s){
+s = String(s||'').trim(); if (!s) return null;
+const isYen = /[¥y]/i.test(s); let n = Number(s.replace(/[^\d]/g,''));
+if (!s.replace(/[^\d]/g,'')) return null;
+if (/k$/i.test(s)) n *= 1000; if (/tr$/i.test(s)) n *= 1e6;
+return isYen ? Math.round(n * rate() / 1000) * 1000 : n;
+}
+function diff(item, out){ const v = {}; Object.keys(out).forEach(k => { const a = item[k] == null ? '' : item[k], b = out[k] == null ? '' : out[k]; if (String(a) !== String(b)) v[k] = out[k]; }); return v; }
+function itinOpts(){ const d = D(); const cats = (d.itin.opts.cat||[]).length ? d.itin.opts.cat : [...new Set(d.itin.rows.map(r => r.cat).filter(Boolean))];
+const st = (d.itin.opts.status||[]).length ? d.itin.opts.status : ['Dự kiến','Đã đặt','Hoàn thành']; return { cats, st }; }
+const moneyHint = 'Nhập số VND, hoặc ¥ (vd ¥1200), 50k, 1,2tr';
+function editItin(row){
+const r = D().itin.rows.find(x => String(x.row) === String(row)); if (!r) return;
+const o = itinOpts();
+openSheet('Sửa hoạt động', [
+{ k:'time', label:'Giờ / buổi', value:r.time, ph:'09:30, Sáng, 10:00–12:30' },
+{ k:'place', label:'Địa điểm / hoạt động', type:'textarea', value:r.place },
+{ k:'cat', label:'Danh mục', type:'select', options:o.cats, value:r.cat, blank:true },
+{ k:'transport', label:'Phương tiện', value:r.transport },
+{ k:'note', label:'Ghi chú (dùng | để xuống dòng)', type:'textarea', value:r.note },
+{ k:'plan', label:'Dự kiến (VND)', type:'number', value:r.plan, hint:moneyHint },
+{ k:'actual', label:'Thực tế – tiền mặt/thẻ (VND)', type:'number', value:r.actual, hint:moneyHint },
+{ k:'suica', label:'Cước trả bằng Suica (VND)', type:'number', value:r.suica, hint:moneyHint },
+{ k:'status', label:'Trạng thái', type:'select', options:o.st, value:r.status }
+], out => { const v = diff(r, out); if (Object.keys(v).length) setField('itin', r, v); });
+}
+function addItin(day){
+const o = itinOpts();
+openSheet('Thêm hoạt động – ngày ' + day, [
+{ k:'time', label:'Giờ / buổi', ph:'14:00' },
+{ k:'place', label:'Địa điểm / hoạt động', type:'textarea' },
+{ k:'cat', label:'Danh mục', type:'select', options:o.cats, value:o.cats.find(c => /tham quan/i.test(c)) || o.cats[0] },
+{ k:'transport', label:'Phương tiện', ph:'Đi bộ, Metro (Suica)…' },
+{ k:'note', label:'Ghi chú', type:'textarea' },
+{ k:'plan', label:'Dự kiến (VND)', type:'number', hint:moneyHint },
+{ k:'suica', label:'Cước trả bằng Suica (VND)', type:'number', hint:moneyHint },
+{ k:'status', label:'Trạng thái', type:'select', options:o.st, value:o.st[0] }
+], out => { if (!out.place) { toast('Nhập địa điểm/hoạt động','err'); return false; }
+const v = {}; Object.keys(out).forEach(k => { if (out[k] !== '' && out[k] != null) v[k] = out[k]; });
+commit({ type:'addItin', day:Number(day), values:v }); });
+}
+function quickExpense(){
+const days = tripDays(), ph = phase();
+const day = ph.p === 'during' ? ph.day.n : (S.ui.day || days[0].n);
+const o = itinOpts();
+openSheet('Ghi chi tiêu', [
+{ k:'day', label:'Ngày', type:'select', options:days.map(x => `${x.n} · ${dmy(x.date)} ${x.city}`), value:(() => { const x = days.find(y => y.n === day); return `${x.n} · ${dmy(x.date)} ${x.city}`; })() },
+{ k:'place', label:'Chi cho', ph:'Ramen Ichiran, vé tàu…' },
+{ k:'cat', label:'Danh mục', type:'select', options:o.cats, value:o.cats.find(c => /ăn/i.test(c)) || o.cats[0] },
+{ k:'amount', label:'Số tiền', type:'number', hint:'¥ (vd ¥1200 hoặc 1200y) hoặc VND (vd 150000, 50k)' },
+{ k:'pay', label:'Trả bằng', type:'select', options:['Tiền mặt / thẻ','Suica'], value:'Tiền mặt / thẻ' }
+], out => {
+if (!out.place || !out.amount) { toast('Nhập nội dung và số tiền','err'); return false; }
+const n = Number(out.day.split(' ')[0]);
+const done = o.st.find(s => isDone(s)) || 'Hoàn thành';
+const pad2 = x => String(x).padStart(2,'0'); const dt = new Date();
+const v = { time: pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()), place: out.place, cat: out.cat, status: done };
+if (out.pay === 'Suica') { v.suica = out.amount; v.transport = 'Suica'; } else v.actual = out.amount;
+commit({ type:'addItin', day:n, values:v });
+});
+}
+function editHotel(row){
+const x = D().stay.hotels.find(h => h.row === Number(row)); const o = D().stay.opts.hotelStatus;
+openSheet('Sửa khách sạn – ' + x.city, [
+{ k:'status', label:'Trạng thái', type:'select', options:o.length?o:['Chưa đặt','Đã đặt','Hoàn thành'], value:x.status },
+{ k:'name', label:'Tên khách sạn / ghi chú đặt phòng', type:'textarea', value:x.name },
+{ k:'actual', label:'Giá thực tế (VND)', type:'number', value:x.actual, hint:moneyHint },
+{ k:'pay', label:'Thanh toán', value:x.pay },
+{ k:'note', label:'Note', type:'textarea', value:x.note }
+], out => { const v = diff(x, out); if (Object.keys(v).length) setField('hotel', x, v); });
+}
+function editTransport(row){
+const x = D().stay.transport.find(h => h.row === Number(row)); const o = D().stay.opts.transportStatus;
+openSheet('Sửa vé – ' + x.leg, [
+{ k:'status', label:'Trạng thái', type:'select', options:o.length?o:['Chưa đặt','Đã đặt','Mua tại chỗ','Hoàn thành'], value:x.status },
+{ k:'price', label:'Giá (VND)', type:'number', value:x.price, hint:moneyHint },
+{ k:'note', label:'Ghi chú (dùng | để xuống dòng)', type:'textarea', value:x.note }
+], out => { const v = diff(x, out); if (Object.keys(v).length) setField('transport', x, v); });
+}
+function editTodo(row){
+const x = D().check.items.find(h => h.row === Number(row)); const o = D().check.opts.status;
+openSheet('Việc cần làm', [
+{ k:'status', label:'Trạng thái', type:'select', options:o.length?o:['Chưa làm','Hoàn thành'], value:x.status },
+{ k:'due', label:'Thời hạn', value:x.due },
+{ k:'note', label:'Ghi chú', type:'textarea', value:x.note }
+], out => { const v = diff(x, out); if (Object.keys(v).length) setField('check', x, v); }, { top:`<div class="small" style="margin:-4px 0 12px;font-weight:550">${esc(x.task)}</div>` });
+}
+function openSettings(){
+const last = S.lastSync ? new Date(S.lastSync).toLocaleString('vi-VN') : 'chưa';
+openSheet('Kết nối & cài đặt', [
+{ k:'url', label:'Địa chỉ Web app (Apps Script)', value:S.cfg.url, ph:'https://script.google.com/macros/s/…/exec' },
+{ k:'token', label:'Mã truy cập (token)', value:S.cfg.token },
+{ k:'simDate', label:'Xem thử như ngày (để trống = hôm nay)', type:'date', value:S.cfg.simDate || '' }
+], out => {
+const changed = out.url !== S.cfg.url || out.token !== S.cfg.token;
+S.cfg.url = out.url; S.cfg.token = out.token; S.cfg.simDate = out.simDate || ''; delete S.cfg.simTime;
+save(LS.cfg, S.cfg); render(); if (changed || !S.data) sync(true);
+}, { bottom:`<div class="card small" style="margin-top:14px"><dl class="kv" style="margin:0"><dt>Lần đồng bộ cuối</dt><dd>${esc(last)}</dd><dt>Thay đổi chờ lưu</dt><dd>${S.pending.length}</dd><dt>Mạng</dt><dd>${navigator.onLine?'Online':'Offline'}</dd></dl>
+${S.lastErr?`<div class="tiny" style="color:var(--err);margin-top:8px">${esc(S.lastErr)}</div>`:''}
+<div class="btns"><button class="btn" id="syncNow">${I('sync')}Đồng bộ ngay</button><button class="btn danger" id="wipe">${I('trash')}Xoá dữ liệu trên máy</button></div></div>`,
+after: () => {
+$('#syncNow').onclick = () => { $('#overlay').innerHTML = ''; sync(true); };
+$('#wipe').onclick = () => { if (S.pending.length && !confirm(`Còn ${S.pending.length} thay đổi chưa lưu lên Sheet. Vẫn xoá?`)) return;
+['data','pending','sync'].forEach(k => localStorage.removeItem(LS[k])); S.data = null; S.pending = []; S.lastSync = null; $('#overlay').innerHTML = ''; render(); };
+} });
+}
+/* ---------- Events ---------- */
+document.addEventListener('click', e => {
+const el = e.target.closest('[data-tab],[data-day],[data-goday],[data-open],[data-done],[data-edit],[data-del],[data-add],[data-seg],[data-edith],[data-editt],[data-todo],[data-edittodo],[data-act]');
+const a = e.target.closest('a');
+if (a && a.getAttribute('href')) return;
+if (!el) return;
+const ds = el.dataset;
+if (ds.tab) { S.ui.view = ds.tab; saveUi(); render(); scrollTo(0,0); return; }
+if (ds.day) { S.ui.day = Number(ds.day); S.open = {}; saveUi(); render(); return; }
+if (ds.goday) { S.ui.view = 'plan'; S.ui.day = Number(ds.goday); saveUi(); render(); scrollTo(0,0); return; }
+if (ds.done) { e.stopPropagation(); const r = D().itin.rows.find(x => String(x.row) === ds.done); if (!r) return;
+const o = itinOpts(); const done = o.st.find(s => isDone(s)) || 'Hoàn thành';
+const back = isDone(r.status) ? (o.st.find(s => /dự kiến/i.test(s)) || o.st[0]) : done;
+setField('itin', r, { status: back }); return; }
+if (ds.todo) { e.stopPropagation(); const x = D().check.items.find(h => h.row === Number(ds.todo)); const o = D().check.opts.status;
+const done = o.find(s => isDone(s)) || 'Hoàn thành', undo = o.find(s => /chưa/i.test(s)) || 'Chưa làm';
+setField('check', x, { status: isDone(x.status) ? undo : done }); return; }
+if (ds.edit) { e.stopPropagation(); editItin(ds.edit); return; }
+if (ds.del) { e.stopPropagation(); const r = D().itin.rows.find(x => String(x.row) === ds.del); if (!r) return;
+if (!confirm('Xoá hoạt động này khỏi lịch trình (và khỏi Google Sheet)?\n\n' + r.place.slice(0,80))) return;
+if (r.tmp) deleteTmp(r.row); else commit({ type:'delItin', row:r.row, match:r.place, day:r.day }); return; }
+if (ds.add) { addItin(ds.add); return; }
+if (ds.seg) { S.ui.staySeg = ds.seg; S.open = {}; saveUi(); render(); return; }
+if (ds.edith) { e.stopPropagation(); editHotel(ds.edith); return; }
+if (ds.editt) { e.stopPropagation(); editTransport(ds.editt); return; }
+if (ds.edittodo) { editTodo(ds.edittodo); return; }
+if (ds.act === 'settings') { openSettings(); return; }
+if (ds.act === 'hidedone') { S.ui.hideDone = !S.ui.hideDone; saveUi(); render(); return; }
+if (ds.open) { if (e.target.closest('.detail')) return; S.open[ds.open] = !S.open[ds.open]; render(); }
+});
+document.addEventListener('input', e => {
+if (e.target.id === 'cvJ') { const n = Number(e.target.value.replace(/[^\d.]/g,'')); $('#cvV').value = n ? Math.round(n * rate()).toLocaleString('vi-VN') : ''; }
+if (e.target.id === 'cvV') { const n = Number(e.target.value.replace(/[^\d]/g,'')); $('#cvJ').value = n ? Math.round(n / rate()).toLocaleString('en-US') : ''; }
+});
+$('#setBtn').innerHTML = I('gear');
+$('#fab').innerHTML = I('plus');
+$('#setBtn').onclick = openSettings;
+$('#netBtn').onclick = () => sync(true);
+$('#fab').onclick = () => S.data && quickExpense();
+addEventListener('online', () => { renderNet(); sync(); });
+addEventListener('offline', renderNet);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { render(); sync(); } });
+setInterval(() => { if (S.pending.length) sync(); }, 60000);
+/* Thiết lập nhanh qua link: ...index.html#setup=<url>|<token> */
+(function(){ const m = location.hash.match(/^#setup=([^|]+)\|(.+)$/);
+if (m) { S.cfg.url = decodeURIComponent(m[1]); S.cfg.token = decodeURIComponent(m[2]); save(LS.cfg, S.cfg); history.replaceState(null, '', location.pathname); } })();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+render();
+sync();
+</script>
+</body>
+</html>
