@@ -726,7 +726,7 @@ addEventListener('offline', renderNet);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { render(); sync(); } });
 setInterval(() => { if (S.pending.length) sync(); }, 60000);
 /* Thiết lập nhanh qua link: ...index.html#setup=<url>|<token> */
-(function(){ const m = location.hash.match(/^#setup=([^|]+)\|(.+)$/);
+(function(){ const h = decodeURIComponent(location.hash); let m = h.match(/^#setup=([^|]+)\|(.+)$/); const k = h.match(/^#k=([\w-]+)\.([\w-]+)$/); if (k) m = [0, 'https://script.google.com/macros/s/' + k[1] + '/exec', k[2]];
 if (m) { S.cfg.url = decodeURIComponent(m[1]); S.cfg.token = decodeURIComponent(m[2]); save(LS.cfg, S.cfg); history.replaceState(null, '', location.pathname); } })();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
