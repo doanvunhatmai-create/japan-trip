@@ -116,6 +116,11 @@ nav.tabs svg.i{width:23px;height:23px}
 .vc-qr{background:#fff;border-radius:14px;padding:10px;width:230px;margin:12px auto;display:block}
 .vc-qr svg{width:100%;height:auto;display:block}
 .vc-pg{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:10px;background:#fff}
+.dmap{height:300px;border-radius:12px;overflow:hidden;margin-top:10px;background:var(--soft);z-index:0;position:relative}
+.stops{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.stop{display:flex;gap:9px;align-items:center;font-size:14px;color:inherit;text-decoration:none}
+.pin{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);flex:none;box-sizing:border-box}
+.pin.h{background:#1F2937;font-size:9px} .pin.t{background:var(--indigo)}
 .f{margin-bottom:12px}
 .f label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:0 0 5px}
 .f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;outline:none}
@@ -364,7 +369,7 @@ const ph = phase();
 $('#hSub').textContent = ph.p === 'during' ? `Ngày ${ph.day.n}/${tripDays().length} · ${ph.day.city}` : ph.p === 'before' ? `Còn ${ph.left} ngày nữa` : '';
 const fn = { home:viewHome, plan:viewPlan, stay:viewStay, money:viewMoney, todo:viewTodo }[S.ui.view] || viewHome;
 v.innerHTML = fn();
-if (S.ui.view === 'plan') { const on = v.querySelector('.chip.on'); if (on) on.scrollIntoView({ inline:'center', block:'nearest' }); }
+if (S.ui.view === 'plan') { const on = v.querySelector('.chip.on'); if (on) on.scrollIntoView({ inline:'center', block:'nearest' }); drawDayMap(); }
 }
 function viewWelcome(){
 return `<div class="empty">${I('cloudOff')}<div class="title">Chưa có dữ liệu trên máy</div>
@@ -451,7 +456,7 @@ ${r.note ? `<div class="small" style="margin-top:6px">${lines(r.note).slice(0,3)
 <div class="btns"><button class="btn pri" data-done="${esc(r.row)}">${I('check')}Xong</button><a class="btn plain" href="${mapsUrl(r.place)}" target="_blank" rel="noopener">${I('map')}Chỉ đường</a><button class="btn" data-goday="${r.day}">Cả ngày</button></div></div>`;
 }
 /* ---------- Voucher khách sạn (file mã hoá bằng token, chỉ máy có token mới mở được) ---------- */
-const VOUCHERS = [{ match:/kanazawa|forza/i, file:'kanazawa' }];
+const VOUCHERS = [{ match:/kanazawa|forza/i, file:'kanazawa' }, { match:/tokyo|iidabashi/i, file:'tokyo' }, { match:/nagano|smile/i, file:'nagano' }, { match:/kyoto|miyako/i, file:'kyoto' }, { match:/osaka|red roof/i, file:'osaka' }];
 const voucherFor = h => h && VOUCHERS.find(v => v.match.test((h.city||'') + ' ' + (h.name||'')));
 const vBtn = h => voucherFor(h) ? `<button class="btn pri" data-voucher="${h.row}">${I('ticket')}Voucher</button>` : '';
 const VC = {};
@@ -503,6 +508,68 @@ ${lines(h.name).slice(1).concat(lines(h.note)).slice(0,4).map(l => `<div class="
 <div class="btns">${vBtn(h)}<a class="btn plain" href="${mapsUrl(name)}" target="_blank" rel="noopener">${I('map')}Chỉ đường</a><button class="btn" data-tab="stay">Chi tiết</button></div></div>`;
 }
 /* ---------- Lịch trình (kiểu A) ---------- */
+/* ---------- Bản đồ theo ngày (toạ độ gần đúng; k: 'h' khách sạn, 't' ga/bến xe) ---------- */
+const HT = { tokyo:['KS Via Inn Iidabashi',35.7046,139.7398,'h'], nagano:['KS Smile Hotel Nagano',36.6446,138.1893,'h'], kanazawa:['KS Forza Kanazawa',36.5730,136.6554,'h'], kyoto:['KS Miyako Kyoto Hachijo',34.9842,135.7570,'h'], osaka:['KS Red Roof Inn Nipponbashi',34.6634,135.5066,'h'] };
+const DAYMAP = {
+1:[['Sân bay Narita T1',35.7647,140.3864,'t'],['Ga Tokyo',35.6812,139.7671,'t'],HT.tokyo,['Sở thú Ueno',35.7164,139.7713],['Công viên Ueno',35.7148,139.7737],['Asakusa (ăn trưa)',35.7128,139.7955],['Chùa Sensoji',35.7148,139.7967],['Cổng Kaminarimon',35.7111,139.7963],['Akihabara (game center, ăn tối)',35.6995,139.7713],HT.tokyo],
+2:[HT.tokyo,['Busta Shinjuku',35.6885,139.7006,'t'],['Bến Shimoyoshida',35.4985,138.8066,'t'],['Chùa Chureito',35.5011,138.8015],['Ga Kawaguchiko (Lawson)',35.4983,138.7689,'t'],['Công viên Oishi',35.5197,138.7516],['Hồ Yamanaka (Asahigaoka)',35.4110,138.8735],['Busta Shinjuku',35.6885,139.7006,'t'],['Omoide Yokocho',35.6930,139.6995],['Toà thị chính Tokyo',35.6896,139.6917],HT.tokyo],
+3:[HT.tokyo,['Đền Yoyogi Hachimangu',35.6692,139.6861],['Công viên Yoyogi',35.6717,139.6949],['Đền Meiji',35.6764,139.6993],['Phố Takeshita (ăn trưa)',35.6716,139.7031],['Shibuya – Hachiko',35.6590,139.7006],['Tháp Tokyo',35.6586,139.7454],['Ginza (Chuo-dori)',35.6702,139.7640],HT.tokyo],
+4:[HT.tokyo,['Ga Ueno (Shinkansen)',35.7138,139.7773,'t'],['Ga Nagano',36.6431,138.1889,'t'],HT.nagano,['Công viên khỉ tuyết Jigokudani',36.7326,138.4624],['Bến Kanbayashi Onsen (ăn trưa)',36.7289,138.4516,'t'],HT.nagano,['Chùa Zenkoji',36.6617,138.1876],HT.nagano],
+5:[HT.nagano,['Chùa Zenkoji (lễ O-asaji)',36.6617,138.1876],HT.nagano,['Ga Nagano',36.6431,138.1889,'t'],['Ga Kanazawa',36.5780,136.6480,'t'],HT.kanazawa,['Chợ Omicho',36.5713,136.6565],['Nhà samurai Nomura (Nagamachi)',36.5622,136.6496],['Phố Nishi Chaya',36.5545,136.6475],HT.kanazawa],
+6:[HT.kanazawa,['Ga Kanazawa (cửa Đông)',36.5780,136.6480,'t'],['Làng Shirakawa-go',36.2577,136.9064],['Nhà Wada',36.2590,136.9071],['Đài quan sát Shiroyama',36.2630,136.9080],['Ga Kanazawa',36.5780,136.6480,'t'],HT.kanazawa],
+7:[HT.kanazawa,['Đền Oyama',36.5655,136.6555],['Lâu đài Kanazawa',36.5650,136.6596],['Vườn Kenrokuen',36.5621,136.6627],['Đền Ishiura',36.5610,136.6587],['Khu Korinbo (ăn trưa)',36.5626,136.6545],['Phố cổ Higashi Chaya',36.5724,136.6666],['Sushi Notomeguri (ga Kanazawa)',36.5776,136.6486],HT.kanazawa],
+8:[HT.kanazawa,['Ga Kanazawa',36.5780,136.6480,'t'],['Ga Tsuruga (đổi tàu)',35.6447,136.0752,'t'],['Ga Kyoto',34.9858,135.7588,'t'],HT.kyoto,['Chợ Nishiki',35.0050,135.7649],['Đền Heian Jingu',35.0160,135.7824],['Hẻm Pontocho',35.0055,135.7707],HT.kyoto],
+9:[HT.kyoto,['Ga Saga-Arashiyama',35.0182,135.6812,'t'],['Newborn Onigiri',35.0150,135.6785],['Rừng tre Arashiyama',35.0170,135.6719],['Chùa Tenryuji',35.0158,135.6738],['Cầu Togetsukyo',35.0129,135.6777],['% Arabica Arashiyama',35.0133,135.6784],['Kijurou (ăn trưa)',35.0160,135.6795],['Chùa Kiyomizu-dera',34.9949,135.7850],['Dốc Sannenzaka – Ninenzaka',34.9970,135.7808],['Đền Yasaka',35.0037,135.7785],['Gion (ăn tối)',35.0030,135.7750],HT.kyoto],
+10:[HT.kyoto,['Đền Fushimi Inari',34.9671,135.7727],['Vermillion Cafe',34.9665,135.7760],['Ga JR Uji',34.8895,135.8001,'t'],['Matcha Re:public',34.8901,135.8058],['Chùa Byodoin',34.8893,135.8077],['Nakamura Tokichi Honten',34.8897,135.8012],['Đảo Tachibana (sông Uji)',34.8896,135.8102],['Pontocho (ăn tối)',35.0055,135.7707],HT.kyoto],
+11:[HT.kyoto,['Ga Kintetsu Kyoto',34.9852,135.7579,'t'],['Ga Kintetsu Nippombashi',34.6658,135.5059,'t'],HT.osaka,['Chợ Kuromon',34.6651,135.5068],['Lâu đài Osaka',34.6873,135.5262],['Dotonbori – biển Glico',34.6687,135.5013],HT.osaka],
+12:[HT.osaka,['Ga Kintetsu Namba',34.6667,135.5007,'t'],['Ga Kintetsu Nara',34.6840,135.8278,'t'],['Nakatanidou (giã mochi)',34.6815,135.8297],['Phố cổ Naramachi',34.6770,135.8320],['Ao Sarusawa',34.6810,135.8310],['Chùa Kofukuji',34.6830,135.8318],['Đền Kasuga Taisha',34.6813,135.8484],['Mizuya Chaya (ăn trưa)',34.6862,135.8450],['Chùa Todaiji',34.6890,135.8398],['Hiên Nigatsudo (hoàng hôn)',34.6893,135.8443],['Ga Kintetsu Nara',34.6840,135.8278,'t'],['Shinsaibashi (ăn tối)',34.6750,135.5011],HT.osaka],
+13:[HT.osaka,['Ga Osakako',34.6549,135.4332,'t'],['Thuỷ cung Kaiyukan',34.6545,135.4289],['Tempozan Marketplace (ăn trưa)',34.6555,135.4300],['Tàu Santa Maria (tuỳ chọn)',34.6538,135.4280],HT.osaka],
+14:[HT.osaka,['Ga Nankai Namba',34.6627,135.5015,'t'],['Sân bay Kansai T1',34.4347,135.2440,'t']]
+};
+let LEAF = null;
+function loadLeaflet(){
+if (window.L) return Promise.resolve();
+if (LEAF) return LEAF;
+const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+return LEAF = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload = ok; s.onerror = () => { LEAF = null; no(); }; document.head.appendChild(s); });
+}
+const pinUrl = p => 'https://www.google.com/maps/search/?api=1&query=' + p[1] + ',' + p[2];
+function routeUrl(stops){
+const pts = stops.filter((p,i) => i === 0 || p[1] !== stops[i-1][1] || p[2] !== stops[i-1][2]).slice(0, 10);
+return 'https://www.google.com/maps/dir/' + pts.map(p => p[1] + ',' + p[2]).join('/');
+}
+function dayMapCard(n){
+const st = DAYMAP[n]; if (!st) return '';
+let k = 0; const num = st.map(p => p[3] === 'h' ? 'KS' : String(++k));
+const seen = {}; const list = st.map((p,i) => { const key = p[0]; const dup = seen[key]; seen[key] = 1;
+return dup && p[3] === 'h' ? '' : `<a class="stop" href="${pinUrl(p)}" target="_blank" rel="noopener"><span class="pin ${p[3]||''}">${num[i]}</span><span>${esc(p[0])}</span></a>`; }).join('');
+const open = S.ui.mapOpen !== false;
+return `<div class="card"><div class="row" style="align-items:center"><div class="title" style="flex:1">${I('map')} Bản đồ ngày ${n}</div><button class="btn plain" data-act="togglemap">${open ? 'Ẩn' : 'Hiện'}</button></div>
+${open ? `<div id="dmap" data-day="${n}" class="dmap"><div class="tiny muted" style="padding:12px">Đang tải bản đồ… (cần mạng)</div></div>
+<div class="stops">${list}</div>
+<div class="btns"><a class="btn pri" href="${routeUrl(st)}" target="_blank" rel="noopener">${I('map')}Mở cả tuyến trên Google Maps</a></div>
+<div class="tiny faint" style="margin-top:6px">Vị trí gần đúng. Bấm vào từng điểm để mở chỉ đường.</div>` : ''}</div>`;
+}
+const MAPC = {};
+function drawDayMap(){
+const el = document.getElementById('dmap'); if (!el) return;
+const n = Number(el.dataset.day), st = DAYMAP[n]; if (!st) return;
+if (MAPC[n]) { el.replaceWith(MAPC[n].box); setTimeout(() => MAPC[n].m.invalidateSize(), 0); return; }
+loadLeaflet().then(() => {
+if (!document.body.contains(el)) return;
+el.innerHTML = '';
+const m = L.map(el, { zoomControl:true, attributionControl:true, scrollWheelZoom:false });
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, attribution:'© OpenStreetMap' }).addTo(m);
+const ll = st.map(p => [p[1], p[2]]);
+L.polyline(ll, { color:'#C2410C', weight:3, opacity:.75, dashArray:'6 6' }).addTo(m);
+let k = 0;
+st.forEach(p => { const lab = p[3] === 'h' ? 'KS' : String(++k);
+const ic = L.divIcon({ className:'', html:`<span class="pin ${p[3]||''}">${lab}</span>`, iconSize:[26,26], iconAnchor:[13,13] });
+L.marker([p[1], p[2]], { icon:ic }).addTo(m).bindPopup(`<b>${esc(p[0])}</b><br><a href="${pinUrl(p)}" target="_blank" rel="noopener">Mở Google Maps</a>`); });
+m.fitBounds(L.latLngBounds(ll).pad(0.15));
+MAPC[n] = { box: el, m };
+}).catch(() => { el.innerHTML = '<div class="tiny muted" style="padding:12px">Không tải được bản đồ (đang offline?). Danh sách điểm bên dưới vẫn bấm được.</div>'; });
+}
 function viewPlan(){
 const days = tripDays(); if (!days.length) return '<div class="empty">Chưa có lịch trình</div>';
 const t = todayISO();
@@ -517,6 +584,7 @@ h += `<div class="card dayhead"><div class="tiny muted">Ngày ${day.n} · ${esc(
 <div class="city">${esc(day.city)}</div>${day.highlights ? `<div class="small" style="margin-top:4px">${esc(day.highlights)}</div>` : ''}
 ${day.transport ? `<div class="tiny muted" style="margin-top:6px">${I('train','')} ${esc(day.transport)}</div>` : ''}
 <div class="kv" style="margin-top:10px"><dt>Dự kiến</dt><dd>${vnd(plan)} <span class="faint">${yen(plan)}</span></dd><dt>Đã chi</dt><dd>${vnd(spent)}</dd></div></div>`;
+h += dayMapCard(day.n);
 h += `<div class="tl">${rows.map(itemCard).join('')}</div>`;
 h += `<button class="btn" style="width:100%;justify-content:center;padding:12px" data-add="${day.n}">${I('plus')}Thêm hoạt động vào ngày ${day.n}</button>`;
 return h;
@@ -757,6 +825,7 @@ if (ds.edith) { e.stopPropagation(); editHotel(ds.edith); return; }
 if (ds.editt) { e.stopPropagation(); editTransport(ds.editt); return; }
 if (ds.edittodo) { editTodo(ds.edittodo); return; }
 if (ds.act === 'settings') { openSettings(); return; }
+if (ds.act === 'togglemap') { S.ui.mapOpen = S.ui.mapOpen === false; render(); return; }
 if (ds.act === 'hidedone') { S.ui.hideDone = !S.ui.hideDone; saveUi(); render(); return; }
 if (ds.open) { if (e.target.closest('.detail')) return; S.open[ds.open] = !S.open[ds.open]; render(); }
 });
