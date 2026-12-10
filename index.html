@@ -121,6 +121,13 @@ nav.tabs svg.i{width:23px;height:23px}
 .stop{display:flex;gap:9px;align-items:center;font-size:14px;color:inherit;text-decoration:none}
 .pin{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);flex:none;box-sizing:border-box}
 .pin.h{background:#1F2937;font-size:9px} .pin.t{background:var(--indigo)}
+.diag{width:100%;height:auto;display:block;margin-top:10px;font-family:inherit}
+.dbox{fill:var(--soft);stroke:var(--line)} .dbt{font-size:11px;font-weight:700;fill:var(--ink2)}
+.dl{font-size:10px;fill:var(--ink)} .dn{font-weight:600;paint-order:stroke;stroke:var(--soft);stroke-width:3px;stroke-linejoin:round}
+.de{fill:var(--ink2);font-size:9.5px;paint-order:stroke;stroke:var(--soft);stroke-width:3px;stroke-linejoin:round} .dm{fill:var(--ink3)}
+.dlake{fill:#DBEAFE;stroke:#93C5FD;stroke-dasharray:4 3} .dmtn{fill:#E7E5E4;stroke:#A8A29E} .dsnow{fill:#fff;stroke:#A8A29E}
+.dks{font-size:7.5px;font-weight:700;fill:#fff} .dnote{fill:#EEF2FF;stroke:#A5B4FC} .dnt{font-size:10.5px;font-weight:700;fill:#3730A3} .dns{font-size:9.5px;fill:#4338CA}
+.vtab{display:flex;gap:6px;margin-top:10px} .vtab button{flex:1;padding:7px;border-radius:9px;background:var(--soft);font-size:13px;font-weight:600} .vtab button.on{background:var(--ink);color:#fff}
 .f{margin-bottom:12px}
 .f label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:0 0 5px}
 .f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;outline:none}
@@ -526,6 +533,115 @@ const DAYMAP = {
 13:[HT.osaka,['Ga Osakako',34.6549,135.4332,'t'],['Thuỷ cung Kaiyukan',34.6545,135.4289],['Tempozan Marketplace (ăn trưa)',34.6555,135.4300],['Tàu Santa Maria (tuỳ chọn)',34.6538,135.4280],HT.osaka],
 14:[HT.osaka,['Ga Nankai Namba',34.6627,135.5015,'t'],['Sân bay Kansai T1',34.4347,135.2440,'t']]
 };
+/* ---------- Lược đồ theo ngày (vẽ tay, không theo tỉ lệ) ----------
+ n: id:[x,y,'nhãn (| xuống dòng)','vị trí nhãn r/l/t/b',loại h=KS t=ga f=ăn s=điểm]
+ e: [từ,tới,kiểu walk/local/book/pass,'nhãn',độ cong,dx,dy]   box:[x,y,w,h,'tên']
+ note:[x,y,w,'tiêu đề','dòng|dòng']   deco:['lake',x,y,rx,ry,'tên'] | ['mtn',x,y,w,'tên'] */
+const DIAG = {
+1:{h:270,box:[[8,8,344,254,'Tokyo']],n:{
+ ks:[50,120,'KS Iidabashi|gửi đồ · nhận 19:30','b','h'],ueno:[150,62,'Ueno|sở thú · công viên','t','s'],asa:[300,62,'Asakusa|Sensoji · ăn trưa','t','s'],
+ aki:[230,150,'Akihabara|game · ăn tối','b','f'],tky:[170,230,'Ga Tokyo','b','t'],nrt:[320,230,'Narita T1|07:00','t','t']},
+ e:[['nrt','tky','book','Airport Bus 65p',0,0,-8],['tky','ks','local','JR ~15p',0,-20,8],['ks','ueno','local','JR/Metro',0,-16,-6],['ueno','asa','local','Ginza line 5p',0,0,12],
+  ['asa','aki','local','Metro 15p',0,28,0],['aki','ks','local','JR Sobu 8p',0,0,12]]},
+2:{h:330,box:[[250,8,102,124,'Tokyo'],[8,40,236,282,'Vùng Phú Sĩ']],n:{
+ ks:[318,42,'KS|Iidabashi','l','h'],shin:[318,100,'Busta|Shinjuku','l','t'],shim:[196,84,'Shimoyoshida','t','t'],chur:[232,150,'Chureito','b','s'],
+ kawa:[120,150,'Ga Kawaguchiko','r','t'],oishi:[38,160,'Công viên|Oishi','b','s'],yama:[196,232,'Yamanakako|Asahigaoka','l','t']},
+ e:[['ks','shin','local','JR|13p',0,20,0],['shin','shim','book','Bus 07:55 → 09:30',40,22,-6],['shim','chur','walk','đi bộ 20p',0,24,0],['shim','kawa','local','Tàu 20p',0,-16,-4],
+  ['kawa','oishi','pass','Red line 25p',0,0,-8],['kawa','yama','pass','Bus 35p',0,18,0],['yama','shin','book','Bus 16:45 → 19:15|hoàng hôn ở hồ',45,10,0]],
+ note:[[16,64,104,'Mua passport ở đây','Quầy Fujikyu|ga Kawaguchiko|Lawson · mì Hoto'],[250,262,102,'Tối Shinjuku','Omoide Yokocho|Toà thị chính T45']],
+ deco:[['lake',80,205,48,14,'Hồ Kawaguchi'],['lake',190,292,48,14,'Hồ Yamanaka'],['mtn',70,302,66,'Núi Phú Sĩ']]},
+3:{h:280,box:[[8,8,344,264,'Tokyo']],n:{
+ ks:[320,50,'KS Iidabashi','b','h'],yh:[40,75,'Yoyogi|Hachimangu','b','s'],yp:[95,135,'CV Yoyogi','b','s'],mj:[150,85,'Đền Meiji','t','s'],
+ tk:[190,140,'Takeshita|ăn trưa','r','f'],sb:[150,220,'Shibuya|Hachiko · Don Quijote','b','s'],tt:[270,215,'Tháp Tokyo|hoàng hôn 16:35','b','s'],gz:[320,135,'Ginza|ăn tối','l','f']},
+ e:[['ks','yh','local','Metro ~25p',30,0,-4],['yh','yp','walk',''],['yp','mj','walk',''],['mj','tk','walk',''],['tk','sb','walk','đi bộ 20p',0,24,0],
+  ['sb','tt','local','Metro ~20p',0,0,-8],['tt','gz','local','Metro 10p',0,28,0],['gz','ks','local','Metro 15p',0,-30,0]]},
+4:{h:320,box:[[8,8,110,140,'Tokyo'],[130,8,222,304,'Nagano']],n:{
+ ks:[60,46,'KS Iidabashi|rời 06:05','b','h'],ueno:[60,112,'Ueno','b','t'],nag:[175,112,'Ga Nagano|09:13','b','t'],ksn:[245,50,'KS Smile|gửi ba lô','r','h'],
+ kan:[305,165,'Kanbayashi|ăn trưa','l','f'],mon:[305,262,'Khỉ tuyết|Jigokudani','l','s'],zen:[200,250,'Chùa Zenkoji|tối · soba','b','s']},
+ e:[['ks','ueno','local','JR 15p',0,24,12],['ueno','nag','book','Asama 07:30',0,0,-8],['nag','ksn','walk','3p',0,10,6],['ksn','kan','pass','Snow Monkey Pass|tàu + bus',0,8,-6],
+  ['kan','mon','walk','đi bộ 45p|khứ hồi',0,-36,0],['kan','nag','pass','Bus 14:40 / 15:00',0,8,-8],['nag','zen','walk','đi bộ 20p',0,-28,0]]},
+5:{h:300,box:[[8,8,120,175,'Nagano'],[140,8,212,284,'Kanazawa']],n:{
+ zen:[40,50,'Zenkoji|O-asaji','r','s'],ksn:[85,105,'KS Smile|trả 10:00','l','h'],nag:[50,155,'Ga Nagano','r','t'],
+ kzs:[180,50,'Ga Kanazawa|13:19','r','t'],ksk:[270,95,'KS Forza|gửi ba lô','r','h'],omi:[300,155,'Chợ Omicho|Yamasan Sushi','l','f'],
+ naga:[240,215,'Nagamachi|nhà Nomura','r','s'],nish:[180,262,'Nishi Chaya','r','s']},
+ e:[['zen','ksn','walk',''],['ksn','nag','walk',''],['nag','kzs','book','Kagayaki 12:13',0,30,16],['kzs','ksk','walk',''],['ksk','omi','walk','5p',0,14,0],
+  ['omi','naga','walk','15p',0,16,0],['naga','nish','walk','đi bộ 20p',0,-26,0],['nish','ksk','local','bus 15p',-55,-6,0]]},
+6:{h:260,box:[[8,8,150,244,'Kanazawa'],[200,8,152,244,'Shirakawa-go']],n:{
+ ksk:[60,60,'KS Forza','b','h'],kzs:[110,150,'Ga Kanazawa|cửa Đông','b','t'],shi:[260,70,'Làng Gassho|nhà Wada','r','s'],
+ view:[320,150,'Đài Shiroyama','l','s'],lun:[250,215,'Ăn trưa|trong làng','b','f']},
+ e:[['ksk','kzs','walk','10p',0,-16,0],['kzs','shi','book','Bus ~80p|CHƯA ĐẶT VÉ',-25,-12,-14],['shi','view','walk','15p',0,14,0],['view','lun','walk',''],['lun','kzs','book','Bus về ~80p',20,0,12]],
+ note:[[16,195,134,'Tối giao thừa','Mì Toshikoshi soba|Chuông Joya no Kane']]},
+7:{h:280,box:[[8,8,344,264,'Kanazawa']],n:{
+ ksk:[50,70,'KS Forza','b','h'],oya:[110,130,'Đền Oyama','l','s'],cas:[180,100,'Lâu đài|Nezumitamon','t','s'],ken:[250,150,'Kenrokuen','l','s'],
+ ish:[200,200,'Đền Ishiura','r','s'],kor:[110,230,'Korinbo|ăn trưa · Kaikodo','b','f'],hig:[300,240,'Higashi Chaya|kem dát vàng','t','s'],sus:[250,40,'Sushi Notomeguri|ga Kanazawa','r','f']},
+ e:[['ksk','oya','walk',''],['oya','cas','walk',''],['cas','ken','walk',''],['ken','ish','walk',''],['ish','kor','walk',''],['kor','hig','local','bus ~15p',-20,0,-4],
+  ['hig','sus','local','bus 10p',0,22,0],['sus','ksk','walk','10p',0,0,-8]]},
+8:{h:300,box:[[8,8,130,110,'Kanazawa'],[150,120,202,172,'Kyoto']],n:{
+ ksk:[40,50,'KS Forza|trả 10:00','r','h'],kzs:[40,95,'Ga Kanazawa','r','t'],tsu:[40,190,'Tsuruga|đổi tàu','b','t'],
+ kyo:[190,160,'Ga Kyoto|14:45','r','t'],ksy:[190,255,'KS Miyako|Hachijo','r','h'],nis:[285,165,'Chợ Nishiki','t','f'],hei:[330,215,'Heian|Jingu','l','s'],pon:[270,270,'Pontocho|ăn tối','r','f']},
+ e:[['ksk','kzs','walk',''],['kzs','tsu','book','Tsurugi|12:05',0,26,0],['tsu','kyo','book','Thunderbird',0,0,-8],['kyo','ksy','walk','cửa|Hachijo',0,-26,0],
+  ['ksy','nis','local','Subway 15p',0,14,8],['nis','hei','local','bus',0,14,0],['hei','pon','walk','dọc sông Kamo',0,0,0],['pon','ksy','local','bus 15p',0,0,16]]},
+9:{h:318,box:[[8,8,176,222,'Arashiyama (sáng)'],[196,110,156,200,'Higashiyama (chiều – tối)']],n:{
+ ksy:[320,40,'KS Miyako','b','h'],sag:[150,45,'Saga-Arashiyama','b','t'],oni:[110,95,'Newborn Onigiri','l','f'],bam:[40,130,'Rừng tre','b','s'],
+ ten:[110,130,'Tenryuji','r','s'],tog:[40,180,'Togetsukyo|% Arabica','b','s'],kij:[150,180,'Kijurou|ăn trưa','t','f'],
+ kiy:[316,175,'Kiyomizu-dera','t','s'],san:[300,225,'Sannenzaka|Ninenzaka','l','s'],yas:[320,268,'Đền Yasaka','l','s'],gio:[225,268,'Gion · ăn tối|bus 206 về KS','b','f']},
+ e:[['ksy','sag','local','JR Sagano 15p',0,0,-8],['sag','oni','walk',''],['oni','bam','walk',''],['bam','ten','walk',''],['ten','tog','walk',''],['tog','kij','walk',''],
+  ['kij','kiy','local','JR + bus 206/86',0,0,14],['kiy','san','walk',''],['san','yas','walk',''],['yas','gio','walk','']]},
+10:{h:300,box:[[8,8,344,120,'Kyoto'],[8,140,344,152,'Uji']],n:{
+ ksy:[40,50,'KS Miyako','b','h'],ina:[150,60,'Fushimi Inari|trước 08:00 · Vermillion','r','s'],pon:[320,95,'Pontocho|ăn tối','l','f'],
+ uji:[50,200,'Ga JR Uji','b','t'],mat:[130,180,'Matcha Re:public','t','f'],byo:[220,200,'Byodoin','t','s'],tok:[140,250,'Nakamura Tokichi|ăn trưa 12:30','l','f'],tac:[300,240,'Đảo Tachibana','t','s']},
+ e:[['ksy','ina','local','JR Nara 5p',0,0,-8],['ina','uji','local','JR Nara 20p',0,-24,0],['uji','mat','walk',''],['mat','byo','walk',''],['byo','tok','walk',''],
+  ['tok','tac','walk','dạo sông',0,0,12],['tac','pon','local','JR/Keihan ~30p',0,-36,0],['pon','ksy','local','bus ~20p',-25,0,10]]},
+11:{h:310,box:[[8,8,120,100,'Kyoto'],[140,120,212,182,'Osaka – Namba']],n:{
+ ksy:[90,55,'KS Miyako|trả phòng','l','h'],nip:[180,160,'Kintetsu|Nippombashi','r','t'],kso:[180,240,'KS Red Roof|gửi vali','l','h'],
+ kur:[260,240,'Chợ Kuromon','t','f'],cas:[320,160,'Lâu đài|Osaka','l','s'],dot:[320,265,'Dotonbori|Glico','b','f']},
+ e:[['ksy','nip','local','Kintetsu ~60p|đổi Yamato-Saidaiji',0,30,-10],['nip','kso','walk','5p',0,12,0],['kso','kur','walk','3p',0,0,12],['kur','cas','local','Metro 15p',0,-34,0],
+  ['cas','dot','local','Metro|15p',0,20,0],['dot','kso','walk','10p',-20,0,8]]},
+12:{h:300,box:[[8,8,100,284,'Osaka'],[120,8,232,284,'Nara']],n:{
+ kso:[55,50,'KS Red Roof','b','h'],nam:[55,130,'Kintetsu|Namba','b','t'],shi:[55,240,'Shinsaibashi|ăn tối','b','f'],
+ knr:[150,70,'Ga Kintetsu|Nara','r','t'],nak:[160,140,'Nakatanidou|giã mochi','r','s'],nmc:[180,220,'Naramachi|ao Sarusawa','r','s'],
+ kas:[310,240,'Kasuga Taisha','b','s'],miz:[310,160,'Mizuya Chaya|ăn trưa','l','f'],tod:[300,95,'Todaiji','r','s'],nig:[250,45,'Nigatsudo|hoàng hôn 17:05','t','s']},
+ e:[['kso','nam','walk','5p',0,-14,0],['nam','knr','local','Kintetsu ~40p',0,10,-12],['knr','nak','walk','5p',0,-12,0],['nak','nmc','walk',''],['nmc','kas','walk','công viên hươu',0,0,12],
+  ['kas','miz','walk',''],['miz','tod','walk',''],['tod','nig','walk',''],['nig','knr','walk','25p',0,0,-8],['knr','shi','local','về Namba',30,22,0]]},
+13:{h:240,box:[[8,8,120,224,'Namba'],[150,8,202,224,'Vịnh Osaka (Tempozan)']],n:{
+ kso:[60,50,'KS Red Roof|rời 09:30','b','h'],osk:[200,50,'Ga Osakako','r','t'],kai:[250,90,'Thuỷ cung|Kaiyukan 10:00','r','s'],
+ tem:[200,150,'Tempozan|ăn trưa (Showa)','b','f'],sm:[310,180,'Santa Maria|14:00 (tuỳ chọn)','b','s'],nam:[60,170,'Namba|ăn tối · đóng vali','b','f']},
+ e:[['kso','osk','local','Metro ~25p',0,0,-8],['osk','kai','walk','5p',0,12,0],['kai','tem','walk',''],['tem','sm','walk','',0],['tem','nam','local','Metro ~25p',0,0,-8],['nam','kso','walk','',0]]},
+14:{h:220,box:[[8,8,150,204,'Namba'],[200,8,152,204,'Sân bay Kansai']],n:{
+ kso:[60,55,'KS Red Roof|mua quà · trả 12:00','b','h'],nan:[80,150,'Nankai Namba','b','t'],kix:[250,90,'KIX T1|ăn trưa, thủ tục','t','t'],
+ han:[320,170,'VN339|→ Hà Nội 19:15','b','t']},
+ e:[['kso','nan','walk','10p',0,-16,0],['nan','kix','local','Airport Express ~45p',-20,0,-8],['kix','han','book','bay',0,14,0]]}
+};
+const DMODE = { pass:['#2F855A','','Dùng pass'], book:['#C2410C','','Tàu/bus đặt trước'], local:['#6B7280','','Tàu/bus lẻ (Suica)'], walk:['#9CA3AF','4 4','Đi bộ'] };
+const DKIND = { h:'#1F2937', t:'#4F46E5', f:'#B45309', s:'#0F766E' };
+function svgText(x, y, lines, anchor, cls){
+return `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls||'dl'}">${lines.map((l,i) => `<tspan x="${x}" dy="${i ? 12 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+}
+function diagramSvg(n){
+const d = DIAG[n]; if (!d) return '';
+const W = 360, H = d.h, used = {};
+let s = `<svg viewBox="0 0 ${W} ${H + 46}" class="diag" xmlns="http://www.w3.org/2000/svg"><defs>${Object.keys(DMODE).map(k => `<marker id="ar-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${DMODE[k][0]}"/></marker>`).join('')}</defs>`;
+(d.box||[]).forEach(b => s += `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="12" class="dbox"/><text x="${b[0]+10}" y="${b[1]+17}" class="dbt">${esc(b[4])}</text>`);
+(d.deco||[]).forEach(x => { if (x[0] === 'lake') s += `<ellipse cx="${x[1]}" cy="${x[2]}" rx="${x[3]}" ry="${x[4]}" class="dlake"/><text x="${x[1]}" y="${x[2]+4}" text-anchor="middle" class="dl dm">${esc(x[5])}</text>`;
+ if (x[0] === 'mtn') { const [_, cx, by, w, lab] = x; s += `<path d="M${cx-w/2} ${by}L${cx} ${by-w*0.75}L${cx+w/2} ${by}Z" class="dmtn"/><path d="M${cx-w*0.13} ${by-w*0.55}L${cx} ${by-w*0.75}L${cx+w*0.13} ${by-w*0.55}Z" class="dsnow"/><text x="${cx}" y="${by+13}" text-anchor="middle" class="dl dm">${esc(lab)}</text>`; } });
+(d.e||[]).forEach(e => { const a = d.n[e[0]], b = d.n[e[1]]; if (!a || !b) return; const m = DMODE[e[2]] || DMODE.local; used[e[2]] = 1;
+ const dx = b[0]-a[0], dy = b[1]-a[1], L0 = Math.hypot(dx,dy) || 1, ux = dx/L0, uy = dy/L0, r = 9;
+ const x1 = a[0]+ux*r, y1 = a[1]+uy*r, x2 = b[0]-ux*r, y2 = b[1]-uy*r, c = e[4]||0;
+ const mx = (x1+x2)/2 - uy*c, my = (y1+y2)/2 + ux*c;
+ s += `<path d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="${m[0]}" stroke-width="${e[2]==='walk'?1.6:2.2}" ${m[1]?`stroke-dasharray="${m[1]}"`:''} marker-end="url(#ar-${e[2]})"/>`;
+ if (e[3]) { const lx = (x1+x2)/4 + mx/2 + (e[5]||0), ly = (y1+y2)/4 + my/2 + (e[6]||0); s += svgText(lx, ly + 3, e[3].split('|'), 'middle', 'dl de'); } });
+Object.values(d.n).forEach(p => { const [x,y,lab,pos,k] = p, col = DKIND[k||'s'];
+ s += k === 'h' ? `<rect x="${x-8}" y="${y-8}" width="16" height="16" rx="4" fill="${col}"/><text x="${x}" y="${y+3}" text-anchor="middle" class="dks">KS</text>` : `<circle cx="${x}" cy="${y}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+ const L = lab.split('|'), o = 13;
+ const [tx,ty,an] = pos === 'l' ? [x-o, y+4-(L.length-1)*6, 'end'] : pos === 't' ? [x, y-o-(L.length-1)*12, 'middle'] : pos === 'b' ? [x, y+o+9, 'middle'] : [x+o, y+4-(L.length-1)*6, 'start'];
+ s += svgText(tx, ty, L, an, 'dl dn'); });
+(d.note||[]).forEach(t => { const L = t[4].split('|'), h = 22 + L.length*13;
+ s += `<rect x="${t[0]}" y="${t[1]}" width="${t[2]}" height="${h}" rx="8" class="dnote"/><text x="${t[0]+8}" y="${t[1]+16}" class="dnt">${esc(t[3])}</text>${L.map((l,i) => `<text x="${t[0]+8}" y="${t[1]+31+i*13}" class="dns">${esc(l)}</text>`).join('')}`; });
+let lx = 8, ly = H + 18; Object.keys(DMODE).filter(k => used[k]).forEach(k => { const m = DMODE[k], w = 30 + m[2].length*5.4;
+ if (lx + w > W) { lx = 8; ly += 16; }
+ s += `<line x1="${lx}" y1="${ly}" x2="${lx+20}" y2="${ly}" stroke="${m[0]}" stroke-width="2.2" ${m[1]?`stroke-dasharray="${m[1]}"`:''}/><text x="${lx+24}" y="${ly+4}" class="dl">${m[2]}</text>`; lx += w + 6; });
+return s + '</svg>';
+}
 let LEAF = null;
 function loadLeaflet(){
 if (window.L) return Promise.resolve();
@@ -545,10 +661,11 @@ const seen = {}; const list = st.map((p,i) => { const key = p[0]; const dup = se
 return dup && p[3] === 'h' ? '' : `<a class="stop" href="${pinUrl(p)}" target="_blank" rel="noopener"><span class="pin ${p[3]||''}">${num[i]}</span><span>${esc(p[0])}</span></a>`; }).join('');
 const open = S.ui.mapOpen !== false;
 return `<div class="card"><div class="row" style="align-items:center"><div class="title" style="flex:1">${I('map')} Bản đồ ngày ${n}</div><button class="btn plain" data-act="togglemap">${open ? 'Ẩn' : 'Hiện'}</button></div>
-${open ? `<div id="dmap" data-day="${n}" class="dmap"><div class="tiny muted" style="padding:12px">Đang tải bản đồ… (cần mạng)</div></div>
+${open ? `<div class="vtab"><button class="${S.ui.mapMode==='real'?'':'on'}" data-act="mapdiag">Lược đồ</button><button class="${S.ui.mapMode==='real'?'on':''}" data-act="mapreal">Bản đồ thật</button></div>
+${S.ui.mapMode === 'real' ? `<div id="dmap" data-day="${n}" class="dmap"><div class="tiny muted" style="padding:12px">Đang tải bản đồ… (cần mạng)</div></div>` : `<div data-act="bigdiag" data-n="${n}" style="cursor:zoom-in">${diagramSvg(n)}<div class="tiny muted" style="text-align:center">Bấm vào lược đồ để phóng to</div></div>`}
 <div class="stops">${list}</div>
 <div class="btns"><a class="btn pri" href="${routeUrl(st)}" target="_blank" rel="noopener">${I('map')}Mở cả tuyến trên Google Maps</a></div>
-<div class="tiny faint" style="margin-top:6px">Vị trí gần đúng. Bấm vào từng điểm để mở chỉ đường.</div>` : ''}</div>`;
+<div class="tiny faint" style="margin-top:6px">Lược đồ không theo tỉ lệ; vị trí trên bản đồ thật là gần đúng. Bấm vào từng điểm để mở chỉ đường.</div>` : ''}</div>`;
 }
 const MAPC = {};
 function drawDayMap(){
@@ -825,6 +942,10 @@ if (ds.edith) { e.stopPropagation(); editHotel(ds.edith); return; }
 if (ds.editt) { e.stopPropagation(); editTransport(ds.editt); return; }
 if (ds.edittodo) { editTodo(ds.edittodo); return; }
 if (ds.act === 'settings') { openSettings(); return; }
+if (ds.act === 'mapdiag' || ds.act === 'mapreal') { S.ui.mapMode = ds.act === 'mapreal' ? 'real' : 'diag'; render(); return; }
+if (ds.act === 'bigdiag') { const n = el.dataset.n;
+$('#overlay').innerHTML = `<div class="mask" id="mask"><div class="sheet" role="dialog" aria-label="Lược đồ"><div class="grab"></div><h2>Lược đồ ngày ${esc(n)}</h2><div style="overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px"><div style="width:600px">${diagramSvg(n)}</div></div><div class="tiny muted" style="margin-top:6px">Vuốt ngang/dọc để xem hết.</div><div class="btns"><button class="btn" id="dgClose">Đóng</button></div></div></div>`;
+const close = () => $('#overlay').innerHTML = ''; $('#dgClose').onclick = close; $('#mask').onclick = e => { if (e.target.id === 'mask') close(); }; return; }
 if (ds.act === 'togglemap') { S.ui.mapOpen = S.ui.mapOpen === false; render(); return; }
 if (ds.act === 'hidedone') { S.ui.hideDone = !S.ui.hideDone; saveUi(); render(); return; }
 if (ds.open) { if (e.target.closest('.detail')) return; S.open[ds.open] = !S.open[ds.open]; render(); }
