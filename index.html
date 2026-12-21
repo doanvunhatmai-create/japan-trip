@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6F2EA">
+<meta name="theme-color" content="#2468F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADAAgMAAAAvsoSUAAAACVBMVEX28urCQS0lNFoZ6M8NAAABmUlEQVR42u2Zu23DMBCGRUJqUrFIlsgUHEGFEaTMKB4lZRCn8AicIks4Bas0IsIUSgxbd+RPQzQEC+eGPvv/eA8+RNrqvbnspRsBBBBAAAEEEGA1QMt/fHCN2lzgYeeaJu7KgcPYfJQCgxvbuC8EjrqhDBgYNAvsWTYNxFPDFQBfSSMBuKQ7HhiSCSUAf24GCLhMCTgggg4IEECIBJh+T3rQIAISowYpkC7mrulAFT4LeAqELEBn5zStmTlETuJqegicxNf04DlJqOnBcZK45AMl8hq3YEiB1/hVP9g9rwly/BHg6oApOEiuLunEMdksGJLiNXbJslpOomp6MPgSM9NDCwd6rgcFx232wFk0DFPAwKuhhhdHU3eJKlQk4sGCnAlg0HVYo+uyAYACKdAqWdCBBiG0EOjOzR5vAjY/LhS4TxoJQOVnLzOX+mRCCaDLpMzP1j7jgAW6v8hVX7q3PozNBm5rT5MfXP7fPG7lcHLzgJr+H/e5vXs9Gt8v+k2qdAMD9/PMSE4XqJRVFtAVk5apIYAAAqwe+AUX1UuSmBSBLQAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAACVBMVEX28urCQS0lNFoZ6M8NAAABeElEQVR42u2ZMU7EMBBFZ6zQULkI9/ERKBA1R9mjUKJVCo6QU+wl2MIVDZGGilVij78XORARZpsdr15+/Mfj2N7wkb7xcWS00UYbbbTR+6A77UcZiO7CldoyENHbeB0tA1EBV+hz8g1pGdMA0WclKtIzxVzclaUV8Yye60mNluKlGj0tWrFCvy5aH5gW4CKnp4SOkI7QRkqPMEVNcycbjuRmDppMjThoMr2+pd95/cta2qIAY5GeFDpu8hyMCjCtpK09+mQLl6IS487WtEkloq3zRjfQ6j6I/M5cskqELfqtbS95JW1f2+j+msuuUlRLmiuD09TvgNPdpO0r5wpXOXN4QDNOSdtYBpiSlPb48OTw0cpDmqHJzOX9onVTqdgO2nAwCaE2GwIarIzuC7FOc9DC4sj3ZWmFvijm0lpV9UVpjeYHItKP0Tz71/l0UMv0aCv336A5eYNwOtw+f8XvT+7FMviT+X6EM8cy+H/rm+3NntFGG70J/QmUuEu3LpAFJAAAAABJRU5ErkJggg==">
 <title>Nhật Bản 2026</title>
+<meta name="claude:search" content="Nhật Bản 2026">
 <style>
 :root{
 --bg:#F6F2EA; --card:#FFFFFF; --ink:#1E1C1A; --ink2:#6B655D; --ink3:#9C958B;
@@ -148,6 +149,216 @@ nav.tabs svg.i{width:23px;height:23px}
 .banner{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 13px;font-size:13.5px;margin-bottom:12px;display:flex;gap:8px;align-items:flex-start}
 .banner.ind{background:var(--indigo-soft);color:var(--indigo)}
 a.plain{color:inherit;text-decoration:none}
+
+/* ===== UI refresh (tham khảo pattern Wanderlog / Vrbo / Trip.com trên Mobbin) ===== */
+:root{--hh:64px}
+.btn,.chip,.seg button,nav.tabs button,.it .c,.card[data-open],.cf button{transition:transform .08s,background .15s,border-color .15s}
+.btn:active,.chip:active,nav.tabs button:active,.it .c:active,.card[data-open]:active,.cf button:active{transform:scale(.98)}
+.chk{position:relative}
+.chk::after{content:'';position:absolute;inset:-10px}
+nav.tabs button{position:relative;min-height:50px;gap:2px}
+nav.tabs .pl{display:grid;place-items:center;width:54px;height:30px;border-radius:999px;transition:background .18s}
+nav.tabs button.on .pl{background:var(--accent-soft)}
+nav.tabs svg.i{width:22px;height:22px}
+.chips{position:sticky;top:var(--hh);z-index:15;background:var(--bg);padding-top:6px}
+.cf{display:flex;gap:7px;overflow-x:auto;margin:0 -16px 10px;padding:0 16px 2px;scrollbar-width:none}
+.cf::-webkit-scrollbar{display:none}
+.cf button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:550;color:var(--ink2)}
+.cf button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cf button b{font-weight:650;opacity:.65}
+.dprog{display:flex;align-items:center;gap:10px;margin-top:10px}
+.dprog .bar{flex:1;margin:0}
+.dprog span{font-size:12px;color:var(--ink2);white-space:nowrap}
+.it{grid-template-columns:50px 14px 1fr;gap:8px}
+.rail{position:relative}
+.rail::before{content:'';position:absolute;left:50%;top:0;bottom:-10px;width:2px;margin-left:-1px;background:var(--line)}
+.it:first-child .rail::before{top:24px}
+.it:last-child .rail::before{bottom:auto;height:24px}
+.it:only-child .rail::before{display:none}
+.rail i{position:absolute;left:50%;top:18px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--card);border:2.5px solid var(--ink3);z-index:1}
+.rail i.move{border-color:var(--indigo)} .rail i.food{border-color:var(--warn)} .rail i.see{border-color:var(--accent)} .rail i.shop{border-color:#6A3F8F} .rail i.stay{border-color:var(--ok)}
+.it.done .rail i{background:var(--ok);border-color:var(--ok)}
+.it.nx .c{border:1.5px solid var(--accent)}
+.it.nx .rail i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.card.st-ok{border-left:4px solid var(--ok)} .card.st-ind{border-left:4px solid var(--indigo)} .card.st-warn{border-left:4px solid #D9A441}
+.welcome{padding:26px 4px 8px}
+.welcome .hero-ic{width:72px;height:72px;border-radius:22px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 14px}
+.welcome .hero-ic svg.i{width:34px;height:34px;margin:0}
+.welcome h2{font-size:20px;margin:0 0 6px;letter-spacing:-.2px;color:var(--ink)}
+.welcome .feat{display:grid;gap:8px;text-align:left;margin:20px 0 18px}
+.welcome .feat>div{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink)}
+.welcome .feat .ic svg.i{width:17px;height:17px;margin:0;color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v2: phẳng, trắng, viền mảnh — theo Tripadvisor / Vrbo / Wanderlog (Mobbin) ===== */
+:root{--bg:#fff;--card:#fff;--ink:#111;--ink2:#555;--ink3:#8a8a8a;--line:#E4E4E4;--soft:#F4F4F4;--accent:#E8503A;--accent-soft:#FDECE8;--r:12px}
+header.top{background:#fff;padding:calc(var(--safe-t) + 14px) 20px 12px;border-bottom:1px solid var(--line)}
+header.top h1{font-size:22px;font-weight:700;letter-spacing:-.4px}
+header.top h1 small{margin-top:1px}
+main{padding:0 20px 16px}
+.net{border-radius:999px;background:#fff}
+.iconbtn{background:#fff}
+.sec{font-size:20px;font-weight:700;color:var(--ink);margin:28px 0 12px;letter-spacing:-.3px}
+.sec a,.link{font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.card{border-radius:var(--r);padding:14px;box-shadow:none}
+.hero{background:#fff;color:var(--ink);border:0;padding:20px 0 4px;border-radius:0}
+.hero .k{font-size:13px;opacity:1;color:var(--ink2)}
+.hero .big{font-size:28px;font-weight:700;letter-spacing:-.6px;line-height:1.15}
+.hero .sub{font-size:15px;opacity:1;color:var(--ink2)}
+.hero .route span{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px}
+.stat{background:var(--soft);border-radius:12px}
+.pill{border-radius:5px;font-size:11px;font-weight:600;padding:2px 7px;background:var(--soft);color:var(--ink2)}
+.pill.ok{background:#1E7A46;color:#fff}
+.pill.warn{background:#FFF1CF;color:#7A5200}
+.pill.acc{background:var(--accent-soft);color:#B3341F}
+.btn{border-radius:999px;background:#fff;border:1px solid var(--ink);font-weight:600;padding:8px 16px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ind{background:#fff;color:var(--ink)}
+.btn.danger{background:#fff;border-color:var(--err)}
+.bar{background:var(--soft)}
+.ic,.ic.move,.ic.food,.ic.see,.ic.shop,.ic.stay{background:var(--soft);color:var(--ink);border-radius:50%}
+/* ngày: tab gạch chân như Vrbo */
+.chips{gap:22px;padding:4px 20px 0;margin:0 -20px;background:#fff;border-bottom:1px solid var(--line)}
+.chip{min-width:0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 0 9px;color:var(--ink2)}
+.chip b{font-size:15px;font-weight:600}
+.chip span{font-size:11.5px;color:var(--ink3)}
+.chip.on{background:none;color:var(--ink);border-color:var(--ink)}
+.chip.on span{color:var(--ink2)}
+.chip.today b::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:middle}
+.chip.today{border-bottom-color:transparent}.chip.today.on{border-bottom-color:var(--ink)}
+/* lọc: nút viền như Tripadvisor */
+.cf{margin:0 -20px 12px;padding:12px 20px 2px}
+.cf button{background:#fff;border:1px solid var(--ink);color:var(--ink);font-weight:600}
+.cf button.on{background:var(--ink);color:#fff}
+.dprog span{color:var(--ink2)}
+/* lịch trình: bỏ trục dọc + chấm, dùng thẻ viền mảnh */
+.rail{display:none}
+.it{grid-template-columns:48px 1fr;gap:12px;margin-bottom:12px}
+.it .t{font-size:13px;font-weight:600;color:var(--ink);text-align:left;padding-top:13px}
+.it .c{border-radius:var(--r);padding:12px 14px}
+.it.done .c{background:#fff;opacity:.6}
+.it.nx .c{border:1.5px solid var(--ink);box-shadow:none}
+.it.nx .t{color:var(--accent)}
+/* đặt chỗ: bỏ sọc màu */
+.card.st-ok,.card.st-ind,.card.st-warn{border-left:1px solid var(--line)}
+/* tab dưới: chỉ đổi màu icon, không pill */
+nav.tabs{background:#fff;backdrop-filter:none;border-top:1px solid var(--line)}
+nav.tabs button{color:var(--ink3);font-weight:500}
+nav.tabs button.on{color:var(--ink);font-weight:650}
+.pl{background:none!important}
+.fab{box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.seg{background:var(--soft)}
+.sheet{background:#fff}
+.welcome .hero-ic{background:var(--soft);color:var(--ink);border-radius:50%}
+.welcome .feat>div{border-radius:12px}
+
+/* thời tiết */
+.wx{display:flex;flex-direction:column;gap:0;margin-top:12px;border-top:1px solid var(--line)}
+.wx .w{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wx .w:last-child{border-bottom:0;padding-bottom:0}
+.wx .e{font-size:26px;line-height:1;width:34px;text-align:center}
+.wx .n{flex:1;min-width:0}.wx .n b{font-size:14.5px;font-weight:600}.wx .n div{font-size:12.5px;color:var(--ink2)}
+.wx .tp{font-weight:650;font-size:15px;white-space:nowrap}.wx .tp span{color:var(--ink3);font-weight:500}
+.wxnote{font-size:11.5px;color:var(--ink3);margin-top:8px}
+
+/* ===== v3: style Trip.com (xanh dương, nền xám nhạt, thẻ trắng, chip xám, nút bo 8px) ===== */
+:root{--bg:#F5F7FA;--card:#fff;--ink:#0F294D;--ink2:#5E6C84;--ink3:#9AA5B8;--line:#E6EAF0;--soft:#F0F3F8;--accent:#287DFA;--accent-soft:#E8F1FF;--indigo:#0F294D;--indigo-soft:#E8F1FF;--ok:#0A9B5B;--ok-soft:#E3F6EC;--warn:#C26400;--warn-soft:#FFF1DE;--err:#E5393B;--err-soft:#FDE9E9;--r:12px}
+html,body{background:var(--bg)}
+header.top{background:linear-gradient(135deg,#2468F2 0%,#4AA0FF 100%);color:#fff;border-bottom:0;padding:calc(var(--safe-t) + 14px) 20px 16px}
+header.top h1{color:#fff;font-size:21px}
+header.top h1 small{color:rgba(255,255,255,.85)}
+header.top .net{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
+header.top .iconbtn{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
+main{padding:12px 16px 16px}
+.card{border:0;border-radius:12px;box-shadow:0 1px 2px rgba(15,41,77,.05)}
+.hero{background:#fff;border-radius:12px;padding:16px;margin-top:0;box-shadow:0 1px 2px rgba(15,41,77,.05)}
+.hero .big{color:var(--ink)}
+.hero .route span{background:var(--accent-soft);border:0;color:var(--accent);font-weight:550}
+.sec{font-size:18px;font-weight:700;margin:22px 2px 10px}
+.sec a,.link{color:var(--accent);text-decoration:none;font-weight:600}
+.stat{background:#fff;box-shadow:0 1px 2px rgba(15,41,77,.05)}
+.btn{border:0;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:600}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.ind{background:var(--accent-soft);color:var(--accent)}
+.btn.danger{background:var(--err-soft);color:var(--err)}
+.bar>i{background:var(--accent)} .bar.ok>i{background:var(--ok)}
+.pill{border-radius:4px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.acc,.pill.ind{background:var(--accent-soft);color:var(--accent)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.err{background:var(--err-soft);color:var(--err)}
+.ic,.ic.move,.ic.food,.ic.see,.ic.shop,.ic.stay{border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.ic.food{background:var(--warn-soft);color:var(--warn)}
+.ic.stay{background:var(--ok-soft);color:var(--ok)}
+.ic.see{background:#FDE9E9;color:#E5393B}
+.ic.shop{background:#F1EBFB;color:#7A4FD0}
+.chk{border-radius:4px;border:1.5px solid #C5CDDB}
+.chk.on{background:var(--accent);border-color:var(--accent)}
+/* tab ngày: dải trắng, gạch chân xanh */
+.chips{background:#fff;margin:-12px -16px 0;padding:6px 16px 0;border-bottom:1px solid var(--line);box-shadow:0 1px 2px rgba(15,41,77,.04)}
+.chip{color:var(--ink2)}
+.chip.on{color:var(--accent);border-bottom-color:var(--accent)}
+.chip.on span{color:var(--accent)}
+.chip.today b::after{background:#FF6A3D}
+/* chip lọc: xám nhạt, chọn thì viền xanh */
+.cf{margin:0 -16px 12px;padding:12px 16px 2px}
+.cf button{background:var(--soft);border:1.5px solid transparent;color:var(--ink);font-weight:500;border-radius:6px;padding:6px 12px}
+.cf button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.it .t{color:var(--ink2)}
+.it .c{border:0;box-shadow:0 1px 2px rgba(15,41,77,.05)}
+.it.nx .c{border:1.5px solid var(--accent)}
+.it.nx .t{color:var(--accent)}
+.next{border:1.5px solid var(--accent)}
+.next .when{color:var(--accent)}
+.card.st-ok,.card.st-ind,.card.st-warn{border-left:0}
+.seg{background:#E8EDF4;border-radius:8px}
+.seg button{border-radius:6px}
+.seg button.on{color:var(--accent);font-weight:650}
+.vtab button.on{background:var(--accent);color:#fff}
+/* thanh tab dưới */
+nav.tabs{border-top:1px solid var(--line)}
+nav.tabs button{color:var(--ink3)}
+nav.tabs button.on{color:var(--accent);font-weight:650}
+.fab{background:var(--accent);box-shadow:0 6px 16px rgba(40,125,250,.4)}
+/* sheet kéo lên như Trip.com */
+.sheet{background:#fff;border-radius:16px 16px 0 0}
+.sheet .grab{background:#D5DCE8}
+.f input,.f select,.f textarea{border-radius:8px;border:1.5px solid var(--line)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent)}
+.banner.ind{background:var(--accent-soft);color:var(--accent)}
+.toast{background:var(--ink)}
+.dayhead .city{color:var(--ink)}
+.wx .tp{color:var(--ink)}
+.welcome .hero-ic{background:var(--accent-soft);color:var(--accent)}
+.vc-conf{color:var(--accent)}
+
+/* ===== v4: timeline kiểu Trip.com (marker đánh số + đường nối + đoạn di chuyển), bỏ xong/chưa xong ===== */
+.tl{margin-top:4px}
+.it{display:grid;grid-template-columns:44px 26px 1fr;gap:0 8px;margin:0}
+.it .t{font-size:13px;font-weight:650;color:var(--ink);text-align:right;padding-top:12px;line-height:1.2}
+.rail{display:block;position:relative;min-height:100%}
+.rail::before{content:'';position:absolute;left:50%;top:0;bottom:0;margin-left:-1px;border-left:2px dashed #BCD2F7;background:none;width:0;height:auto}
+.it:first-child .rail.m::before{top:20px;height:auto;bottom:0}
+.it:last-child .rail.m::before{bottom:auto;height:20px}
+.it:only-child .rail.m::before{display:none}
+.rail.m b{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;z-index:1;border:2px solid var(--bg)}
+.it.nx .rail.m b{background:#FF6A3D;box-shadow:0 0 0 4px #FFE4DB}
+.it.nx .t{color:#FF6A3D}
+.it .c{margin:0 0 12px;border:0;background:#fff;box-shadow:0 1px 2px rgba(15,41,77,.06);border-radius:12px;padding:12px 12px 12px 14px;cursor:pointer;opacity:1}
+.it.nx .c{border:1.5px solid #FF6A3D;box-shadow:none}
+.it .c .title{font-size:15px;font-weight:650;line-height:1.35}
+.it .c .row{align-items:center;gap:10px}
+.it .c .ic{width:40px;height:40px;border-radius:10px}
+.it .c .ic svg.i{width:20px;height:20px}
+.it .meta{margin-top:6px;gap:6px 8px}
+.trn{display:contents}
+.trn .tr{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);padding:2px 0 8px;min-width:0}
+.trn .tr svg.i{width:15px;height:15px;color:var(--ink3);flex:none}
+.trn .tr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trn .rail::before{border-left-color:#BCD2F7}
+.it:first-child .trn .rail::before{display:none}
+.tlhome{margin-top:2px}
+.it.tmp .c{outline:1px dashed var(--ink3)}
 </style>
 </head>
 <body>
@@ -192,9 +403,10 @@ swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>'
 };
 const I = (n, cls) => `<svg class="i ${cls||''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.dot}</svg>`;
 /* ---------- State ---------- */
+let DEMO = false; const DEMO_TODAY = '2026-04-02';
 const LS = { data:'jt_data', pending:'jt_pending', cfg:'jt_cfg', sync:'jt_sync', ui:'jt_ui' };
 const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
-const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ toast('Bộ nhớ máy đầy, không lưu được dữ liệu offline','err'); } };
+const save = (k,v) => { if (DEMO) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ toast('Bộ nhớ máy đầy, không lưu được dữ liệu offline','err'); } };
 const S = {
 data: load(LS.data), pending: load(LS.pending) || [], cfg: load(LS.cfg) || {},
 lastSync: load(LS.sync), syncing: false, lastErr: '',
@@ -214,8 +426,8 @@ const rate = () => (S.data && S.data.budget && S.data.budget.rate) || 162;
 const yen = n => n == null || isNaN(n) ? '' : '¥' + Math.round(n / rate()).toLocaleString('en-US');
 const pad = n => String(n).padStart(2,'0');
 const isoOf = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
-const todayISO = () => S.cfg.simDate || isoOf(new Date());
-const nowMin = () => { if (S.cfg.simDate) return S.cfg.simTime != null ? S.cfg.simTime : 9*60; const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+const todayISO = () => DEMO ? DEMO_TODAY : (S.cfg.simDate || isoOf(new Date()));
+const nowMin = () => { if (DEMO) return 11*60; if (S.cfg.simDate) return S.cfg.simTime != null ? S.cfg.simTime : 9*60; const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
 const dmy = iso => iso ? iso.slice(8,10) + '/' + iso.slice(5,7) : '';
 const daysBetween = (a,b) => Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00')) / 864e5);
 const lines = t => String(t||'').split(/\s*\|\s*|\n+/).filter(Boolean);
@@ -294,6 +506,7 @@ d.itin.rows = d.itin.rows.filter(r => !(r.row === op.row || (op.match != null &&
 }
 function commit(op){
 op.id = uid(); op.at = Date.now();
+if (DEMO) { applyLocal(S.data, op); render(); return; }
 applyLocal(S.data, op); S.pending.push(op);
 save(LS.data, S.data); save(LS.pending, S.pending);
 render(); sync();
@@ -322,6 +535,7 @@ const j = await r.json();
 return j;
 }
 async function sync(manual){
+if (DEMO) return;
 if (S.syncing) return;
 if (!S.cfg.url || !S.cfg.token) { if (manual) openSettings(); return; }
 if (!navigator.onLine) { if (manual) toast('Đang offline – thay đổi sẽ tự lưu khi có mạng','warn'); renderNet(); return; }
@@ -354,20 +568,22 @@ if (again) setTimeout(sync, 400);
 }
 }
 /* ---------- Render shell ---------- */
-const TABS = [['home','Hôm nay','home'],['plan','Lịch trình','list'],['stay','Đặt chỗ','ticket'],['money','Chi tiêu','wallet'],['todo','Việc cần làm','checks']];
+const TABS = [['home','Hôm nay','home'],['plan','Lịch trình','list'],['stay','Vé & phòng','ticket'],['money','Chi tiêu','wallet']];
 function renderTabs(){
-$('#tabs').innerHTML = TABS.map(([k,l,ic]) => `<button data-tab="${k}" class="${S.ui.view===k?'on':''}">${I(ic)}${l}</button>`).join('');
+$('#tabs').innerHTML = TABS.map(([k,l,ic]) => `<button data-tab="${k}" class="${S.ui.view===k?'on':''}" ${S.ui.view===k?'aria-current="page"':''}><span class="pl">${I(ic)}</span>${l}</button>`).join('');
 }
 function renderNet(){
 const dot = $('#netDot'), txt = $('#netTxt');
 dot.className = 'dot';
-if (S.syncing) { dot.classList.add('spin'); txt.textContent = 'Đang lưu'; }
+if (DEMO) { dot.classList.add('pend'); txt.textContent = 'Dữ liệu mẫu'; }
+else if (S.syncing) { dot.classList.add('spin'); txt.textContent = 'Đang lưu'; }
 else if (!navigator.onLine) { dot.classList.add('off'); txt.textContent = S.pending.length ? `Offline · ${S.pending.length} chờ` : 'Offline'; }
 else if (S.pending.length) { dot.classList.add('pend'); txt.textContent = `${S.pending.length} chờ lưu`; }
 else if (!S.cfg.url) { dot.classList.add('off'); txt.textContent = 'Chưa kết nối'; }
-else txt.textContent = S.lastSync ? 'Đã đồng bộ' : 'Online';
+else txt.textContent = S.lastSync ? 'Đã đồng bộ · ' + fmtAgo(S.lastSync) : 'Online';
 }
-function render(){
+function render(){ render0(); const hd = document.querySelector('header.top'); if (hd) document.documentElement.style.setProperty('--hh', hd.offsetHeight + 'px'); }
+function render0(){
 renderTabs(); renderNet();
 const v = $('#view');
 $('#fab').style.display = S.data && (S.ui.view === 'home' || S.ui.view === 'money') ? '' : 'none';
@@ -375,15 +591,151 @@ if (!S.data) { v.innerHTML = viewWelcome(); $('#hSub').textContent = ''; return;
 const ph = phase();
 $('#hSub').textContent = ph.p === 'during' ? `Ngày ${ph.day.n}/${tripDays().length} · ${ph.day.city}` : ph.p === 'before' ? `Còn ${ph.left} ngày nữa` : '';
 const fn = { home:viewHome, plan:viewPlan, stay:viewStay, money:viewMoney, todo:viewTodo }[S.ui.view] || viewHome;
-v.innerHTML = fn();
+v.innerHTML = (DEMO ? demoBanner() : '') + fn();
 if (S.ui.view === 'plan') { const on = v.querySelector('.chip.on'); if (on) on.scrollIntoView({ inline:'center', block:'nearest' }); drawDayMap(); }
 }
+const fmtAgo = ts => { const m = Math.round((Date.now() - ts) / 60000); if (m < 1) return 'vừa xong'; if (m < 60) return m + ' phút trước'; const h = Math.round(m / 60); if (h < 24) return h + ' giờ trước'; return dmy(isoOf(new Date(ts))); };
+const stCls = s => /hoàn thành|xong/i.test(s||'') ? 'st-ok' : /đã đặt|đã mua|đã có/i.test(s||'') ? 'st-ind' : /chưa|cần/i.test(s||'') ? 'st-warn' : '';
+function pickNext(rows){
+const now = nowMin(), timed = rows.map(r => ({ r, m:startMin(r.time) }));
+const nx = timed.find(x => x.m != null && x.m >= now - 20);
+return nx ? nx.r : null;
+}
+function catFilter(rows, cats){
+if (cats.length < 2) return '';
+const n = c => rows.filter(r => r.cat === c).length;
+return `<div class="cf"><button class="${!S.ui.cat?'on':''}" data-cf="">Tất cả <b>${rows.length}</b></button>${cats.map(c => { const [ic] = catIcon(c, ''); return `<button class="${S.ui.cat===c?'on':''}" data-cf="${esc(c)}">${I(ic)}${esc(c)} <b>${n(c)}</b></button>`; }).join('')}</div>`;
+}
+function staySummary(seg, st){
+const items = (seg === 'hotel' ? st.hotels : st.transport) || [];
+if (!items.length) return `<div class="empty">${I('ticket')}<div class="title">Chưa có mục nào</div><p class="small">Thêm ${seg==='hotel'?'khách sạn':'vé di chuyển'} vào Google Sheet, app sẽ hiện ở đây.</p></div>`;
+const ok = items.filter(x => isBooked(x.status) || /tại chỗ/i.test(x.status||'')).length;
+return `<div class="row" style="align-items:center;margin:0 4px 6px"><div class="small muted" style="flex:1">Đã đặt ${ok}/${items.length}</div>${ok < items.length ? `<span class="pill warn">${items.length-ok} cần đặt</span>` : `<span class="pill ok">Đủ hết</span>`}</div><div class="bar ok" style="margin:0 2px 12px"><i style="width:${Math.round(ok/items.length*100)}%"></i></div>`;
+}
+function demoBanner(){ return `<div class="banner ind">${I('sync')}<div style="flex:1">Đang xem <b>dữ liệu mẫu</b> – không lưu và không gửi lên Google Sheet.</div><button class="link" data-act="exitdemo">Thoát</button></div>`; }
+function demoData(){
+const days = [
+{ n:1, date:'2026-04-01', weekday:'Thứ Tư', city:'Tokyo', highlights:'Đến Narita, nhận phòng, dạo Ueno và Akihabara', transport:'Skyliner → Metro' },
+{ n:2, date:'2026-04-02', weekday:'Thứ Năm', city:'Tokyo', highlights:'Chùa Chureito và hồ Kawaguchiko (đi trong ngày)', transport:'Bus cao tốc Tokyo ⇄ Kawaguchiko' },
+{ n:3, date:'2026-04-03', weekday:'Thứ Sáu', city:'Tokyo', highlights:'Meiji, Harajuku, Shibuya', transport:'JR Yamanote + Metro' },
+{ n:4, date:'2026-04-04', weekday:'Thứ Bảy', city:'Nagano', highlights:'Chùa Zenkoji, khỉ tuyết Jigokudani', transport:'Shinkansen → Nagano' }];
+let r = 0;
+const row = (day, time, place, cat, transport, note, plan, actual, status) => { const d = days[day-1]; return { row:++r, day, first:!r || r === 1 || false, dateLabel:dmy(d.date), city:d.city, time, place, cat, transport, note, plan, actual, status, jpy:'', suica:null }; };
+const rows = [
+row(1,'14:30','Sân bay Narita → Ga Tokyo','Di chuyển','Skyliner','Quầy Keisei ở tầng 1 | Giữ vé đến khi ra khỏi ga',600000,590000,'Hoàn thành'),
+row(1,'16:30','Nhận phòng khách sạn','Chỗ ở','Metro','Check-in từ 15:00 | Mang theo hộ chiếu',null,null,'Hoàn thành'),
+row(1,'17:30','Công viên Ueno và chợ Ameyoko','Tham quan','Đi bộ','',null,null,'Hoàn thành'),
+row(1,'19:30','Ăn tối ramen ở Akihabara','Ăn uống','Đi bộ','Quán có máy bán vé tự động',250000,null,'Dự kiến'),
+row(2,'07:30','Bus Tokyo → Kawaguchiko','Di chuyển','Bus cao tốc (đặt trước)','Ra bến sớm 15 phút',400000,395000,'Hoàn thành'),
+row(2,'09:30','Chùa Chureito','Tham quan','Bus + đi bộ','Khoảng 400 bậc thang | Mang giày thể thao',null,null,'Hoàn thành'),
+row(2,'12:00','Ăn trưa mì Houtou','Ăn uống','Đi bộ','',300000,null,'Dự kiến'),
+row(2,'14:00','Đạp xe quanh hồ Kawaguchiko','Tham quan','Thuê xe đạp','Thuê xe 2 tiếng',200000,null,'Dự kiến'),
+row(2,'17:30','Mua đồ ăn nhẹ ở cửa hàng tiện lợi','Mua sắm','Đi bộ','',150000,null,'Dự kiến'),
+row(2,'19:00','Bus về Tokyo','Di chuyển','Bus cao tốc (đặt trước)','',400000,null,'Đã đặt'),
+row(3,'09:00','Đền Meiji','Tham quan','Metro','',null,null,'Dự kiến'),
+row(3,'11:30','Ăn trưa ở phố Takeshita','Ăn uống','Đi bộ','',300000,null,'Dự kiến'),
+row(3,'15:00','Shibuya Sky','Tham quan','Metro','Đặt vé giờ hoàng hôn',550000,null,'Đã đặt'),
+row(3,'19:00','Izakaya ở Omoide Yokocho','Ăn uống','JR','',450000,null,'Dự kiến'),
+row(4,'08:30','Shinkansen Ueno → Nagano','Di chuyển','Shinkansen','Đặt ghế cạnh cửa sổ',1100000,null,'Dự kiến'),
+row(4,'12:30','Nhận phòng khách sạn Nagano','Chỗ ở','Đi bộ','',null,null,'Dự kiến'),
+row(4,'15:00','Chùa Zenkoji','Tham quan','Bus','',null,null,'Dự kiến')
+];
+let last = 0; rows.forEach(x => { x.first = x.day !== last; last = x.day; });
+const items = [{ item:'Khách sạn', plan:6900000, spent:5200000 }, { item:'Di chuyển', plan:3000000, spent:985000 }, { item:'Ăn uống', plan:2500000, spent:0 }, { item:'Tham quan', plan:1500000, spent:0 }, { item:'Mua sắm', plan:1100000, spent:0 }];
+const plan = items.reduce((a,x) => a + x.plan, 0), spent = items.reduce((a,x) => a + x.spent, 0);
+return {
+overview:{ days }, itin:{ rows, opts:{ cat:['Di chuyển','Ăn uống','Tham quan','Mua sắm','Chỗ ở'], status:['Dự kiến','Đã đặt','Hoàn thành'] } },
+stay:{ hotels:[
+{ row:1, city:'Tokyo', name:'Khách sạn mẫu Tokyo|Phòng đôi, 2 khách', checkin:'2026-04-01', checkout:'2026-04-04', nights:3, status:'Đã đặt', planTotal:5400000, actual:5200000, jpy:'¥32,100', pay:'Thẻ tín dụng', note:'Cách ga 3 phút | Không có bữa sáng' },
+{ row:2, city:'Nagano', name:'Khách sạn mẫu Nagano', checkin:'2026-04-04', checkout:'2026-04-05', nights:1, status:'Chưa đặt', planTotal:1500000, actual:null, jpy:'', pay:'', note:'Cần đặt trước ngày 20/03' }],
+transport:[
+{ row:1, date:'2026-04-01', dateLabel:'01/04', leg:'Narita → Tokyo (Skyliner)', mode:'Tàu Skyliner', status:'Hoàn thành', price:590000, jpy:'¥3,640', note:'Quầy Keisei | Vé 2 người' },
+{ row:2, date:'2026-04-02', dateLabel:'02/04', leg:'Tokyo ⇄ Kawaguchiko (bus)', mode:'Bus cao tốc', status:'Đã đặt', price:795000, jpy:'¥4,900', note:'Ra bến sớm 15 phút' },
+{ row:3, date:'2026-04-04', dateLabel:'04/04', leg:'Tokyo → Nagano (Shinkansen)', mode:'Shinkansen', status:'Chưa đặt', price:1100000, jpy:'¥6,800', note:'Mở bán trước 1 tháng | Nên chọn ghế cạnh cửa sổ' }],
+opts:{ hotelStatus:['Chưa đặt','Đã đặt','Hoàn thành'], transportStatus:['Chưa đặt','Đã đặt','Mua tại chỗ','Hoàn thành'] } },
+budget:{ rate:162, total:{ plan, spent, remain:plan - spent, pct:Math.round(spent/plan*100) + '%' }, items },
+check:{ items:[
+{ row:1, group:'Trước chuyến đi', task:'Đổi yên', status:'Hoàn thành', due:'15/03', note:'' },
+{ row:2, group:'Trước chuyến đi', task:'Mua eSIM', status:'Chưa làm', due:'25/03', note:'Kích hoạt khi đến sân bay' },
+{ row:3, group:'Trước chuyến đi', task:'Thêm thẻ Suica vào ví điện thoại', status:'Chưa làm', due:'28/03', note:'' },
+{ row:4, group:'Mang theo', task:'Hộ chiếu và bản in voucher', status:'Chưa làm', due:'', note:'' },
+{ row:5, group:'Mang theo', task:'Sạc dự phòng', status:'Hoàn thành', due:'', note:'' }],
+opts:{ status:['Chưa làm','Hoàn thành'] } } };
+}
 function viewWelcome(){
-return `<div class="empty">${I('cloudOff')}<div class="title">Chưa có dữ liệu trên máy</div>
-<p class="small">Kết nối với Google Sheet một lần. Sau đó app lưu toàn bộ dữ liệu trên máy, không có mạng vẫn xem được.</p>
-<button class="btn pri" data-act="settings">Kết nối Google Sheet</button></div>`;
+return `<div class="empty welcome"><div class="hero-ic">${I('plane')}</div><h2>Chưa có dữ liệu chuyến đi</h2>
+<p class="small">Kết nối Google Sheet một lần. Sau đó app lưu toàn bộ dữ liệu trên máy, không có mạng vẫn xem được.</p>
+<div class="feat">
+<div><span class="ic see">${I('home')}</span><span><b>Hôm nay</b> · việc tiếp theo, vé, khách sạn</span></div>
+<div><span class="ic move">${I('list')}</span><span><b>Lịch trình</b> · từng ngày, bản đồ, chi phí</span></div>
+<div><span class="ic stay">${I('ticket')}</span><span><b>Vé & phòng</b> · khách sạn và vé di chuyển</span></div>
+<div><span class="ic food">${I('wallet')}</span><span><b>Chi tiêu</b> · ngân sách, đổi ¥ và đ</span></div>
+<div><span class="ic shop">${I('checks')}</span><span><b>Việc cần làm</b> · checklist chuẩn bị</span></div></div>
+<div class="btns" style="justify-content:center"><button class="btn pri" data-act="settings">Kết nối Google Sheet</button><button class="btn" data-act="demo">Xem thử với dữ liệu mẫu</button></div></div>`;
 }
 /* ---------- Home (kiểu B) ---------- */
+
+/* ---------- Thời tiết (Open-Meteo, không cần khoá; lưu cache để xem offline) ---------- */
+const WXK = 'jt_wx';
+const WX = (() => { try { return JSON.parse(localStorage.getItem(WXK)) || {}; } catch(e){ return {}; } })();
+const wxSave = () => { if (DEMO) return; try { localStorage.setItem(WXK, JSON.stringify(WX)); } catch(e){} };
+const wxPending = {};
+function wxCities(city){
+return [...new Set(String(city||'').split(/→|⇄|\/|–| - |,/).map(c => c.trim()).filter(c => c && /^[A-ZĐ]/.test(c) && c.split(' ').length <= 3 && !/hà nội|tp\.?hcm|sài gòn|bay|sân bay/i.test(c)))];
+}
+function wxInfo(code){
+if (code === 0) return ['☀️','Trời quang'];
+if (code <= 2) return ['⛅','Ít mây'];
+if (code === 3) return ['☁️','Nhiều mây'];
+if (code <= 48) return ['🌫️','Sương mù'];
+if (code <= 57) return ['🌦️','Mưa phùn'];
+if (code <= 67) return ['🌧️','Mưa'];
+if (code <= 77) return ['🌨️','Tuyết'];
+if (code <= 82) return ['🌧️','Mưa rào'];
+if (code <= 86) return ['🌨️','Tuyết rơi'];
+return ['⛈️','Dông'];
+}
+const wxIso = d => d.toISOString().slice(0,10);
+async function wxGet(city, date){
+const key = city + '|' + date; if (WX[key] !== undefined || wxPending[key]) return;
+wxPending[key] = 1;
+try {
+let g = WX['g|' + city];
+if (!g) {
+const r = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name=' + encodeURIComponent(city))).json();
+const x = r.results && r.results[0]; if (!x) throw 0;
+g = WX['g|' + city] = { la:x.latitude, lo:x.longitude };
+}
+const today = new Date(), t0 = wxIso(today), diff = (new Date(date) - new Date(t0)) / 864e5;
+let url, mode, d0 = date;
+const q = '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=auto';
+if (diff >= -1 && diff <= 15) { mode = 'fc'; url = `https://api.open-meteo.com/v1/forecast?latitude=${g.la}&longitude=${g.lo}&start_date=${date}&end_date=${date}${q}`; }
+else {
+mode = diff < -1 ? 'real' : 'hist';
+if (mode === 'hist') { const dt = new Date(date); dt.setFullYear(dt.getFullYear() - 1); d0 = wxIso(dt); if (d0 > wxIso(new Date(+today - 6*864e5))) throw 0; }
+url = `https://archive-api.open-meteo.com/v1/archive?latitude=${g.la}&longitude=${g.lo}&start_date=${d0}&end_date=${d0}${q.replace('precipitation_probability_max,','')}`;
+}
+const j = await (await fetch(url)).json(), dd = j.daily; if (!dd || dd.time.length === 0 || dd.temperature_2m_max[0] == null) throw 0;
+WX[key] = { m:mode, c:dd.weather_code[0], hi:Math.round(dd.temperature_2m_max[0]), lo:Math.round(dd.temperature_2m_min[0]), p:dd.precipitation_probability_max ? dd.precipitation_probability_max[0] : null, mm:dd.precipitation_sum ? dd.precipitation_sum[0] : null };
+wxSave(); clearTimeout(wxGet.t); wxGet.t = setTimeout(() => { try { render(); } catch(e){} }, 400);
+} catch(e) { WX[key] = WX[key] || 0; setTimeout(() => { if (WX[key] === 0) delete WX[key]; }, 60000); }
+finally { delete wxPending[key]; }
+}
+function wxCard(day){
+if (!day || !day.date) return '';
+const cs = wxCities(day.city); if (!cs.length) return '';
+let any = false, mode = '', rows = cs.map(c => {
+const w = WX[c + '|' + day.date];
+if (w === 0) return '';
+if (w) { any = true; mode = mode || w.m; } else wxGet(c, day.date);
+if (!w) return `<div class="w"><div class="e">·</div><div class="n"><b>${esc(c)}</b><div>${w === 0 ? 'Chưa tải được thời tiết' : 'Đang tải…'}</div></div></div>`;
+const [e, t] = wxInfo(w.c), rain = w.p != null ? `mưa ${w.p}%` : (w.mm != null ? `mưa ${w.mm} mm` : '');
+return `<div class="w"><div class="e">${e}</div><div class="n"><b>${esc(c)}</b><div>${t}${rain ? ' · ' + rain : ''}</div></div><div class="tp">${w.hi}° <span>/ ${w.lo}°</span></div></div>`;
+}).join('');
+if (cs.every(c => WX[c + '|' + day.date] === 0) || (!any && !navigator.onLine)) return '';
+const note = mode === 'hist' ? 'Chưa có dự báo cho ngày này, đang hiện thời tiết cùng ngày năm ngoái.' : mode === 'real' ? 'Thời tiết thực tế của ngày này.' : 'Dự báo từ Open-Meteo.';
+return `<div class="wx">${rows}</div>${any ? `<div class="wxnote">${note}</div>` : ''}`;
+}
 function viewHome(){
 const ph = phase(), days = tripDays(), d = D();
 let h = '';
@@ -401,7 +753,7 @@ h += dayPreview(first, 'Ngày đầu tiên');
 } else if (ph.p === 'during') {
 const day = ph.day, rows = rowsOfDay(day.n);
 h += `<div class="card hero"><div class="k">Hôm nay · ${esc(day.weekday)} ${dmy(day.date)}</div><div class="big">${esc(day.city)}</div>
-<div class="sub">${esc(day.highlights)}</div></div>`;
+${wxCard(day)}</div>`;
 h += nextCard(rows);
 const todaySpent = rows.reduce((a,r) => a + spentOf(r), 0), todayPlan = rows.reduce((a,r) => a + (r.plan||0), 0);
 const t = d.budget.total || {};
@@ -411,6 +763,7 @@ h += dayTickets(day.date);
 h += hotelCard(day.date);
 h += dayPreview(day, 'Lịch hôm nay', true);
 const nd = days.find(x => x.n === day.n + 1);
+h += todoPreview(2);
 if (nd) h += `<div class="sec">Ngày mai</div><div class="card"><div class="title">${esc(nd.city)}</div><div class="small muted">${esc(nd.highlights)}</div><div class="tiny faint" style="margin-top:4px">${esc(nd.transport)}</div></div>`;
 } else if (ph.p === 'after') {
 const t = d.budget.total || {};
@@ -435,38 +788,38 @@ const items = [];
 (st.hotels||[]).filter(x => !isBooked(x.status)).forEach(x => items.push({ t:`Khách sạn ${x.city}`, s:x.status, sub:dmy(x.checkin) }));
 (st.transport||[]).filter(x => /chưa/i.test(x.status||'')).forEach(x => items.push({ t:x.leg, s:x.status, sub:(x.dateLabel||dmy(x.date)) + ' · ' + lines(x.note)[0] }));
 if (!items.length) return '';
-return `<div class="sec">Cần đặt / mua trước <a data-tab="stay">Đặt chỗ</a></div><div class="card list">${items.map(x =>
+return `<div class="sec">Cần đặt / mua trước <a data-tab="stay">Vé & phòng</a></div><div class="card list">${items.map(x =>
 `<div class="li"><div class="ic" style="background:var(--warn-soft);color:var(--warn)">${I('alert')}</div><div style="flex:1;min-width:0"><div class="title" style="font-size:14.5px">${esc(x.t)}</div><div class="tiny muted clamp">${esc(x.sub||'')}</div></div>${statusPill(x.s)}</div>`).join('')}</div>`;
 }
-function todoPreview(){
+function todoPreview(n){ n = n || 4;
 const items = (D().check.items||[]).filter(x => !isDone(x.status));
 if (!items.length) return `<div class="sec">Việc cần làm</div><div class="card small muted">Đã xong hết việc chuẩn bị.</div>`;
-return `<div class="sec">Việc cần làm (${items.length}) <a data-tab="todo">Tất cả</a></div><div class="card list">${items.slice(0,4).map(todoRow).join('')}</div>`;
+return `<div class="sec">Việc cần làm (${items.length}) <a data-tab="todo">Tất cả</a></div><div class="card list">${items.slice(0,n).map(todoRow).join('')}</div>`;
 }
 function dayPreview(day, label, full){
 if (!day) return '';
 const rows = rowsOfDay(day.n); const show = full ? rows : rows.slice(0,4);
-return `<div class="sec">${esc(label)} <a data-goday="${day.n}">Mở lịch</a></div><div class="card list">${show.map(r => {
-const [ic,cl] = catIcon(r.cat, r.transport);
-return `<div class="li" data-goday="${day.n}"><div class="ic ${cl}">${I(ic)}</div><div style="flex:1;min-width:0"><div class="tiny muted">${esc(r.time)}</div><div class="small clamp ${isDone(r.status)?'faint':''}">${esc(r.place)}</div></div>${isDone(r.status)?`<span class="pill ok">${I('check')}</span>`:''}</div>`; }).join('')}
-${!full && rows.length > show.length ? `<div class="li tiny muted" data-goday="${day.n}">+ ${rows.length - show.length} hoạt động khác</div>` : ''}</div>`;
+const nx = full ? pickNext(rows) : null;
+return `<div class="sec">${esc(label)} <a data-goday="${day.n}">Mở lịch</a></div><div class="tl tlhome">${show.map((r, i) => itemCard(r, !!nx && nx.row === r.row, i + 1)).join('')}</div>
+${!full && rows.length > show.length ? `<div class="tiny muted" data-goday="${day.n}" style="padding:2px 4px 0">+ ${rows.length - show.length} hoạt động khác</div>` : ''}`;
 }
 function nextCard(rows){
 const now = nowMin();
 const timed = rows.map(r => ({ r, m:startMin(r.time) }));
-let nx = timed.find(x => !isDone(x.r.status) && x.m != null && x.m >= now - 20) || timed.find(x => !isDone(x.r.status));
-if (!nx) return `<div class="card"><div class="title">Đã xong lịch hôm nay</div><div class="small muted">Nghỉ ngơi thôi.</div></div>`;
+let nx = timed.find(x => x.m != null && x.m >= now - 20);
+if (!nx) return `<div class="card"><div class="title">Hết lịch hôm nay</div><div class="small muted">Nghỉ ngơi thôi.</div></div>`;
 const r = nx.r, [ic,cl] = catIcon(r.cat, r.transport);
 return `<div class="card next"><div class="when">Tiếp theo · ${esc(r.time || '')}</div>
 <div class="row" style="margin-top:6px"><div class="ic ${cl}">${I(ic)}</div><div style="flex:1;min-width:0"><div class="title">${esc(r.place)}</div>
 ${r.transport ? `<div class="small muted" style="margin-top:3px">${esc(r.transport)}</div>` : ''}
 ${r.note ? `<div class="small" style="margin-top:6px">${lines(r.note).slice(0,3).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}</div>` : ''}</div></div>
-<div class="btns"><button class="btn pri" data-done="${esc(r.row)}">${I('check')}Xong</button><a class="btn plain" href="${mapsUrl(r.place)}" target="_blank" rel="noopener">${I('map')}Chỉ đường</a><button class="btn" data-goday="${r.day}">Cả ngày</button></div></div>`;
+<div class="btns"><a class="btn pri" href="${mapsUrl(r.place)}" target="_blank" rel="noopener">${I('map')}Chỉ đường</a><button class="btn" data-goday="${r.day}">Cả ngày</button></div></div>`;
 }
 /* ---------- Voucher khách sạn (file mã hoá bằng token, chỉ máy có token mới mở được) ---------- */
 const VOUCHERS = [{ match:/kanazawa|forza/i, file:'kanazawa' }, { match:/tokyo|iidabashi/i, file:'tokyo' }, { match:/nagano|smile/i, file:'nagano' }, { match:/kyoto|miyako/i, file:'kyoto' }, { match:/osaka|red roof/i, file:'osaka' }];
-const voucherFor = h => h && VOUCHERS.find(v => v.match.test((h.city||'') + ' ' + (h.name||'')));
-const vBtn = h => voucherFor(h) ? `<button class="btn pri" data-voucher="${h.row}">${I('ticket')}Voucher</button>` : '';
+const voucherFor = h => h && (DEMO ? (h.row === 1 ? { file:'demo' } : null) : VOUCHERS.find(v => v.match.test((h.city||'') + ' ' + (h.name||''))));
+const demoVoucher = () => ({ hotel:'Khách sạn mẫu Tokyo', hotelJa:'', source:'(mẫu)', booking:'BK-0000-DEMO', conf:'DEMO 0000 0000', qr:demoQr(), guests:'Nguyen Van A', room:'Phòng đôi, 2 khách', checkin:'01/04 · từ 15:00', checkout:'04/04 · trước 11:00', address:'1-2-3 Iidabashi, Chiyoda-ku, Tokyo', phone:'+81 3-0000-0000', pages:[] });
+const vBtn = h => voucherFor(h) ? `<button class="btn pri" data-voucher="${h.row}">${I('ticket')}Xem chi tiết</button>` : '';
 const VC = {};
 /* Bản mã hoá lấy từ Apps Script (lệnh file), lưu trên máy để mở khi không có mạng */
 async function voucherData(name, fresh){
@@ -496,22 +849,28 @@ return VC[v.file] = JSON.parse(new TextDecoder().decode(raw));
 }
 async function openVoucher(row){
 const h = ((D().stay||{}).hotels||[]).find(x => String(x.row) === String(row)); const v = voucherFor(h); if (!v) return;
-toast('Đang mở voucher…'); let d; try { d = await loadVoucher(v); } catch(e) { toast(e.message || 'Không tải được voucher (cần mạng lần đầu)', 'err'); return; }
-const pdf = URL.createObjectURL(new Blob([Uint8Array.from(atob(d.pdf), c => c.charCodeAt(0))], { type:'application/pdf' }));
+toast('Đang mở voucher…'); let d; try { d = DEMO ? demoVoucher() : await loadVoucher(v); } catch(e) { toast(e.message || 'Không tải được voucher (cần mạng lần đầu)', 'err'); return; }
+const pdf = d.pdf ? URL.createObjectURL(new Blob([Uint8Array.from(atob(d.pdf), c => c.charCodeAt(0))], { type:'application/pdf' })) : '';
 const kv = [['Khách sạn', d.hotel + (d.hotelJa ? ' · ' + d.hotelJa : '')], ['Mã đặt ' + (d.source||''), d.booking], ['Tên khách', d.guests], ['Phòng', d.room], ['Nhận phòng', d.checkin], ['Trả phòng', d.checkout], ['Địa chỉ', d.address], ['Điện thoại', d.phone]];
 $('#overlay').innerHTML = `<div class="mask" id="mask"><div class="sheet" role="dialog" aria-label="Voucher"><div class="grab"></div><h2>Voucher nhận phòng</h2>
 <div class="card" style="text-align:center"><div class="tiny muted">Confirmation no. (mã xác nhận của khách sạn)</div><div class="vc-conf">${esc(d.conf)}</div>
 <div class="vc-qr">${d.qr}</div><div class="tiny muted">Đưa nhân viên xem mã này kèm hộ chiếu của người đặt</div></div>
 <div class="card small"><dl class="kv" style="margin:0">${kv.filter(x => x[1]).map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div>
-<div class="btns"><a class="btn pri" href="${pdf}" target="_blank" rel="noopener">${I('ticket')}Mở file PDF</a><a class="btn plain" href="${pdf}" download="${esc(d.hotel)} voucher.pdf">Lưu PDF</a><a class="btn plain" href="tel:${esc((d.phone||'').replace(/[^\d+]/g,''))}">Gọi KS</a><button class="btn" id="vcClose">Đóng</button></div>
+<div class="btns">${pdf ? `<a class="btn plain" href="${pdf}" target="_blank" rel="noopener">${I('ticket')}Mở file PDF</a><a class="btn plain" href="${pdf}" download="${esc(d.hotel)} voucher.pdf">Lưu PDF</a>` : ''}<a class="btn plain" href="tel:${esc((d.phone||'').replace(/[^\d+]/g,''))}">Gọi KS</a><button class="btn" id="vcClose">Đóng</button></div>
 ${(d.pages||[]).map(src => `<img class="vc-pg" src="${src}" alt="Trang voucher">`).join('')}
 </div></div>`;
-const close = () => { $('#overlay').innerHTML = ''; URL.revokeObjectURL(pdf); };
+const close = () => { $('#overlay').innerHTML = ''; if (pdf) URL.revokeObjectURL(pdf); };
 $('#vcClose').onclick = close; $('#mask').onclick = e => { if (e.target.id === 'mask') close(); };
 }
 /* ---------- Vé tàu / xe (cùng cách mã hoá với voucher; 1 file 'tickets' chứa mọi vé) ---------- */
 const TICKETS = [{ match:/shinjuku|shimoyoshida/i, id:'fuji' }, { match:/ueno/i, id:'ueno' }, { match:/nagano\s*→\s*kanazawa/i, id:'nagano' }, { match:/shirakawa/i, id:'shirakawa' }, { match:/tsuruga|→\s*kyoto/i, id:'kyoto' }];
-const ticketFor = x => x && TICKETS.find(t => t.match.test(x.leg||''));
+const ticketFor = x => x && (DEMO ? (/skyliner|kawaguchiko/i.test(x.leg||'') ? { id:'demo' } : null) : TICKETS.find(t => t.match.test(x.leg||'')));
+function demoQr(){ let r = 7, m = ''; const N = 25, rnd = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+const fin = (x, y) => { const a = x < 7 && y < 7, b = x >= N - 7 && y < 7, c = x < 7 && y >= N - 7; if (!(a || b || c)) return null; const lx = a || c ? x : x - (N - 7), ly = a || b ? y : y - (N - 7); return (lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4)) ? 1 : 0; };
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const f = fin(x, y); if (f === 1 || (f === null && rnd() > .55)) m += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }
+return `<svg viewBox="-1 -1 27 27" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/><g fill="#0F294D">${m}</g></svg>`; }
+const demoTicket = () => ({ title:'Narita → Tokyo (Skyliner)', bookingLabel:'Mã đặt vé (mẫu)', booking:'SK-0000-DEMO', qrs:[{ label:'QR mẫu – chỉ để xem bố cục, không dùng được', svg:demoQr() }],
+segs:[{ name:'Skyliner (mẫu)', dep:'14:30 Narita T1', arr:'15:11 Ueno', seats:'Tự do' }], how:['Đưa mã QR tại quầy Keisei để đổi vé', 'Giữ vé đến khi ra khỏi ga'], op:'Keisei (mẫu)', orderNo:'DEMO', price:'590.000 đ', date:'01/04', links:[] });
 const tBtn = x => ticketFor(x) ? `<button class="btn pri" data-ticket="${x.row}">${I('ticket')}Xem vé</button>` : '';
 function dayTickets(iso){
 const xs = ((D().stay||{}).transport||[]).filter(x => ticketFor(x) && x.date && dmy(x.date) === dmy(iso));
@@ -520,7 +879,7 @@ return `<div class="sec">Vé hôm nay</div>` + xs.map(x => `<div class="card"><d
 }
 async function openTicket(row){
 const x = ((D().stay||{}).transport||[]).find(y => String(y.row) === String(row)); const tf = ticketFor(x); if (!tf) return;
-toast('Đang mở vé…'); let all; try { all = await loadVoucher({ file:'tickets' }); } catch(e) { toast(e.message || 'Không tải được vé (cần mạng lần đầu)', 'err'); return; }
+toast('Đang mở vé…'); let all; try { all = DEMO ? { demo:demoTicket() } : await loadVoucher({ file:'tickets' }); } catch(e) { toast(e.message || 'Không tải được vé (cần mạng lần đầu)', 'err'); return; }
 const d = all[tf.id]; if (!d) { toast('Chưa có vé cho chặng này', 'err'); return; }
 const kv = [['Ngày', d.date], ['Nhà xe / nguồn', d.op], ['Mã đơn Trip.com', d.orderNo], ['Giá', d.price]];
 $('#overlay').innerHTML = `<div class="mask" id="mask"><div class="sheet" role="dialog" aria-label="Vé"><div class="grab"></div><h2>${esc(d.title)}</h2>
@@ -726,38 +1085,42 @@ const t = todayISO();
 if (!S.ui.day || !days.find(x => x.n === S.ui.day)) { const ph = phase(); S.ui.day = ph.p === 'during' ? ph.day.n : days[0].n; }
 const day = days.find(x => x.n === S.ui.day);
 const rows = rowsOfDay(day.n);
+const todayDay = days.find(x => x.date && x.date === t);
 const plan = rows.reduce((a,r) => a + (r.plan||0), 0), spent = rows.reduce((a,r) => a + spentOf(r), 0);
 const WD = { 'hai':'T2','ba':'T3','tư':'T4','năm':'T5','sáu':'T6','bảy':'T7','chủ':'CN' };
 let h = `<div class="chips">${days.map(x => { const w = (x.weekday||'').toLowerCase().replace('thứ ','').split(/[ (]/)[0]; const wd = WD[w] || '';
 return `<button class="chip ${x.n===day.n?'on':''} ${x.date===t?'today':''}" data-day="${x.n}"><span>${esc(wd)}</span><b>${x.date ? dmy(x.date) : x.n}</b><span>Ngày ${x.n}</span></button>`; }).join('')}</div>`;
-h += `<div class="card dayhead"><div class="tiny muted">Ngày ${day.n} · ${esc(day.weekday)} ${dmy(day.date)}${day.date===t?' · <b style="color:var(--accent)">Hôm nay</b>':''}</div>
-<div class="city">${esc(day.city)}</div>${day.highlights ? `<div class="small" style="margin-top:4px">${esc(day.highlights)}</div>` : ''}
-${day.transport ? `<div class="tiny muted" style="margin-top:6px">${I('train','')} ${esc(day.transport)}</div>` : ''}
-<div class="kv" style="margin-top:10px"><dt>Dự kiến</dt><dd>${vnd(plan)} <span class="faint">${yen(plan)}</span></dd><dt>Đã chi</dt><dd>${vnd(spent)}</dd></div></div>`;
+h += `<div class="card dayhead"><div class="tiny muted">Ngày ${day.n} · ${esc(day.weekday)} ${dmy(day.date)}${day.date===t?' · <b style="color:var(--accent)">Hôm nay</b>':''}${todayDay && todayDay.n !== day.n ? ` · <a class="link" data-day="${todayDay.n}">Về hôm nay</a>` : ''}</div>
+<div class="city">${esc(day.city)}</div>
+${wxCard(day)}<div class="kv" style="margin-top:10px"><dt>Dự kiến</dt><dd>${vnd(plan)} <span class="faint">${yen(plan)}</span></dd><dt>Đã chi</dt><dd>${vnd(spent)}</dd></div></div>`;
 h += dayTickets(day.date);
 h += dayMapCard(day.n);
-h += `<div class="tl">${rows.map(itemCard).join('')}</div>`;
+const cats = [...new Set(rows.map(r => r.cat).filter(Boolean))];
+if (S.ui.cat && !cats.includes(S.ui.cat)) S.ui.cat = '';
+const shown = S.ui.cat ? rows.filter(r => r.cat === S.ui.cat) : rows;
+const nxRow = day.date === t ? pickNext(rows) : null;
+h += catFilter(rows, cats);
+h += `<div class="tl">${shown.map((r, i) => itemCard(r, !!nxRow && nxRow.row === r.row, i + 1)).join('')}</div>`;
 h += `<button class="btn" style="width:100%;justify-content:center;padding:12px" data-add="${day.n}">${I('plus')}Thêm hoạt động vào ngày ${day.n}</button>`;
 return h;
 }
-function itemCard(r){
-const [ic,cl] = catIcon(r.cat, r.transport), done = isDone(r.status), open = S.open[r.row];
+function itemCard(r, isNx, n){
+const [ic,cl] = catIcon(r.cat, r.transport), open = S.open[r.row];
 const amt = [];
 if (r.plan) amt.push(`Dự kiến <b>${shortV(r.plan)}</b>`);
 if (r.actual) amt.push(`Thực tế <b>${shortV(r.actual)}</b>`);
 if (r.suica) amt.push(`Suica <b>${shortV(r.suica)}</b>`);
-return `<div class="it ${done?'done':''} ${r.tmp?'tmp':''}"><div class="t">${esc(r.time)}</div>
-<div class="c" data-open="${esc(r.row)}"><div class="row"><div class="ic ${cl}">${I(ic)}</div><div style="flex:1;min-width:0">
+const tr = r.transport && !open ? `<div class="trn"><span></span><span class="rail"></span><div class="tr">${I('train','')}<span>${esc(String(r.transport).split('\n')[0])}</span></div></div>` : '';
+return `<div class="it ${r.tmp?'tmp':''} ${isNx?'nx':''}">${tr}<div class="t">${esc(r.time)}</div><div class="rail m"><b>${n || ''}</b></div>
+<div class="c" data-open="${esc(r.row)}"><div class="row"><div style="flex:1;min-width:0">
 <div class="title ${open?'':'clamp'}">${esc(r.place || '(chưa đặt tên)')}</div>
-<div class="meta">${r.cat?`<span class="pill">${esc(r.cat)}</span>`:''}${statusPill(r.status)}${r.tmp?'<span class="pill warn">Chờ lưu</span>':''}</div>
-${r.transport && !open ? `<div class="tiny muted clamp" style="margin-top:5px">${esc(r.transport)}</div>` : ''}
-${amt.length ? `<div class="amt" style="margin-top:5px">${amt.join(' · ')}</div>` : ''}
-</div><button class="chk ${done?'on':''}" data-done="${esc(r.row)}" aria-label="Đánh dấu hoàn thành">${done?I('check'):''}</button></div>
+<div class="meta">${r.cat?`<span class="pill">${esc(r.cat)}</span>`:''}${r.tmp?'<span class="pill warn">Chờ lưu</span>':''}${isNx?'<span class="pill acc">Tiếp theo</span>':''}${amt.length ? `<span class="amt">${amt.join(' · ')}</span>` : ''}</div>
+</div><div class="ic ${cl}">${I(ic)}</div></div>
 ${open ? `<div class="detail">
 ${r.transport ? `<div class="nl"><span class="muted">Di chuyển:</span> ${esc(r.transport)}</div>` : ''}
 ${lines(r.note).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}
 <dl class="kv"><dt>Dự kiến</dt><dd>${vnd(r.plan)} <span class="faint">${yen(r.plan)}</span></dd><dt>Thực tế</dt><dd>${vnd(r.actual)}</dd><dt>Trả bằng Suica</dt><dd>${vnd(r.suica)}</dd></dl>
-<div class="btns"><button class="btn ind" data-edit="${esc(r.row)}">${I('edit')}Sửa</button><a class="btn plain" href="${mapsUrl(r.place)}" target="_blank" rel="noopener">${I('map')}Bản đồ</a>
+<div class="btns"><a class="btn pri" href="${mapsUrl(r.place)}" target="_blank" rel="noopener">${I('map')}Chỉ đường</a><button class="btn ind" data-edit="${esc(r.row)}">${I('edit')}Sửa</button>
 ${!r.first ? `<button class="btn danger" data-del="${esc(r.row)}">${I('trash')}Xoá</button>` : ''}</div></div>` : ''}
 </div></div>`;
 }
@@ -765,18 +1128,21 @@ ${!r.first ? `<button class="btn danger" data-del="${esc(r.row)}">${I('trash')}X
 function viewStay(){
 const st = D().stay || {}, seg = S.ui.staySeg;
 let h = `<div class="seg"><button class="${seg==='hotel'?'on':''}" data-seg="hotel">Khách sạn (${(st.hotels||[]).length})</button><button class="${seg==='move'?'on':''}" data-seg="move">Vé di chuyển (${(st.transport||[]).length})</button></div>`;
+h += staySummary(seg, st);
 if (seg === 'hotel') {
 h += (st.hotels||[]).map(x => { const k = 'h'+x.row, open = S.open[k], nm = lines(x.name);
-return `<div class="card" data-open="${k}" style="cursor:pointer"><div class="row"><div class="ic stay">${I('bed')}</div><div style="flex:1;min-width:0">
+return `<div class="card ${stCls(x.status)}" data-open="${k}" style="cursor:pointer"><div class="row"><div class="ic stay">${I('bed')}</div><div style="flex:1;min-width:0">
 <div class="tiny muted">${esc(x.city)}</div><div class="title">${esc(nm[0] || 'Chưa đặt')}</div>
 <div class="small muted">${dmy(x.checkin)} → ${dmy(x.checkout)} · ${x.nights||''} đêm</div></div>${statusPill(x.status)}</div>
+${!open && voucherFor(x) ? `<div class="btns" style="margin-top:10px">${vBtn(x)}</div>` : ''}
 ${open ? `<div class="detail">${nm.slice(1).concat(lines(x.note)).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}
 <dl class="kv"><dt>Dự kiến</dt><dd>${vnd(x.planTotal)}</dd><dt>Thực tế</dt><dd>${vnd(x.actual)} <span class="faint">${esc(x.jpy||'')}</span></dd>${x.pay?`<dt>Thanh toán</dt><dd>${esc(x.pay)}</dd>`:''}</dl>
 <div class="btns">${vBtn(x)}<button class="btn ind" data-edith="${x.row}">${I('edit')}Sửa</button><a class="btn plain" href="${mapsUrl(nm[0]||x.city)}" target="_blank" rel="noopener">${I('map')}Bản đồ</a></div></div>` : ''}</div>`; }).join('');
 } else {
 h += (st.transport||[]).map(x => { const k = 't'+x.row, open = S.open[k];
-return `<div class="card" data-open="${k}" style="cursor:pointer"><div class="row"><div class="ic move">${I(/bay|máy bay/i.test(x.mode)?'plane':'train')}</div><div style="flex:1;min-width:0">
+return `<div class="card ${stCls(x.status)}" data-open="${k}" style="cursor:pointer"><div class="row"><div class="ic move">${I(/bay|máy bay/i.test(x.mode)?'plane':'train')}</div><div style="flex:1;min-width:0">
 <div class="tiny muted">${esc(x.dateLabel || dmy(x.date))}</div><div class="title">${esc(x.leg)}</div><div class="small muted ${open?'':'clamp'}">${esc(x.mode)}</div></div>${statusPill(x.status)}</div>
+${!open && ticketFor(x) ? `<div class="btns" style="margin-top:10px">${tBtn(x)}</div>` : ''}
 ${open ? `<div class="detail">${lines(x.note).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}
 <dl class="kv"><dt>Giá</dt><dd>${vnd(x.price)} <span class="faint">${esc(x.jpy||'')}</span></dd></dl>
 <div class="btns">${tBtn(x)}<button class="btn ind" data-editt="${x.row}">${I('edit')}Sửa</button></div></div>` : ''}</div>`; }).join('');
@@ -810,9 +1176,11 @@ ${x.due ? `<div class="tiny muted">Hạn: ${esc(x.due)}</div>` : ''}${x.note && 
 }
 function viewTodo(){
 const items = D().check.items || [];
+if (!items.length) return `<div class="empty">${I('checks')}<div class="title">Chưa có việc cần làm</div><p class="small">Thêm việc vào Google Sheet, app sẽ hiện ở đây.</p></div>`;
 const left = items.filter(x => !isDone(x.status)).length;
-let h = `<div class="row" style="align-items:center;margin:2px 4px 10px"><div style="flex:1" class="small muted">Còn ${left}/${items.length} việc</div>
-<button class="link" data-act="hidedone">${S.ui.hideDone ? 'Hiện việc đã xong' : 'Ẩn việc đã xong'}</button></div>`;
+let h = `<div class="row" style="align-items:center;margin:2px 0 10px"><button class="link" data-tab="home" style="margin-right:12px">‹ Hôm nay</button><div style="flex:1" class="small muted">Còn ${left}/${items.length} việc</div>
+<button class="link" data-act="hidedone">${S.ui.hideDone ? 'Hiện việc đã xong' : 'Ẩn việc đã xong'}</button></div>
+<div class="bar ok" style="margin:-4px 2px 8px"><i style="width:${Math.round((items.length-left)/items.length*100)}%"></i></div>`;
 const groups = []; items.forEach(x => { let g = groups.find(y => y.name === x.group); if (!g) { g = { name:x.group, items:[] }; groups.push(g); } g.items.push(x); });
 groups.forEach(g => { const its = S.ui.hideDone ? g.items.filter(x => !isDone(x.status)) : g.items; if (!its.length) return;
 h += `<div class="sec">${esc(g.name || 'Khác')}</div><div class="card list">${its.map(todoRow).join('')}</div>`; });
@@ -937,6 +1305,7 @@ openSheet('Kết nối & cài đặt', [
 { k:'simDate', label:'Xem thử như ngày (để trống = hôm nay)', type:'date', value:S.cfg.simDate || '' }
 ], out => {
 const changed = out.url !== S.cfg.url || out.token !== S.cfg.token;
+if (DEMO) { DEMO = false; S.data = load(LS.data); }
 S.cfg.url = out.url; S.cfg.token = out.token; S.cfg.simDate = out.simDate || ''; delete S.cfg.simTime;
 save(LS.cfg, S.cfg); render(); if (changed || !S.data) sync(true);
 }, { bottom:`<div class="card small" style="margin-top:14px"><dl class="kv" style="margin:0"><dt>Lần đồng bộ cuối</dt><dd>${esc(last)}</dd><dt>Thay đổi chờ lưu</dt><dd>${S.pending.length}</dd><dt>Mạng</dt><dd>${navigator.onLine?'Online':'Offline'}</dd></dl>
@@ -950,14 +1319,17 @@ $('#wipe').onclick = () => { if (S.pending.length && !confirm(`Còn ${S.pending.
 }
 /* ---------- Events ---------- */
 document.addEventListener('click', e => {
-const el = e.target.closest('[data-tab],[data-day],[data-goday],[data-open],[data-done],[data-edit],[data-del],[data-add],[data-seg],[data-edith],[data-editt],[data-todo],[data-edittodo],[data-act],[data-voucher],[data-ticket]');
+const el = e.target.closest('[data-tab],[data-day],[data-goday],[data-open],[data-done],[data-edit],[data-del],[data-add],[data-seg],[data-edith],[data-editt],[data-todo],[data-edittodo],[data-act],[data-voucher],[data-ticket],[data-cf]');
 const a = e.target.closest('a');
 if (a && a.getAttribute('href')) return;
 if (!el) return;
 const ds = el.dataset;
+if (ds.cf != null) { S.ui.cat = ds.cf; render(); return; }
+if (ds.act === 'demo') { DEMO = true; S.data = demoData(); S.ui.view = 'home'; S.ui.day = null; render(); scrollTo(0,0); return; }
+if (ds.act === 'exitdemo') { DEMO = false; S.data = load(LS.data); S.ui.view = 'home'; S.ui.day = null; render(); scrollTo(0,0); return; }
 if (ds.tab) { S.ui.view = ds.tab; saveUi(); render(); scrollTo(0,0); return; }
-if (ds.day) { S.ui.day = Number(ds.day); S.open = {}; saveUi(); render(); return; }
-if (ds.goday) { S.ui.view = 'plan'; S.ui.day = Number(ds.goday); saveUi(); render(); scrollTo(0,0); return; }
+if (ds.day) { S.ui.day = Number(ds.day); S.open = {}; S.ui.cat = ''; saveUi(); render(); return; }
+if (ds.goday) { S.ui.view = 'plan'; S.ui.cat = ''; S.ui.day = Number(ds.goday); saveUi(); render(); scrollTo(0,0); return; }
 if (ds.done) { e.stopPropagation(); const r = D().itin.rows.find(x => String(x.row) === ds.done); if (!r) return;
 const o = itinOpts(); const done = o.st.find(s => isDone(s)) || 'Hoàn thành';
 const back = isDone(r.status) ? (o.st.find(s => /dự kiến/i.test(s)) || o.st[0]) : done;
