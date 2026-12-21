@@ -359,6 +359,11 @@ nav.tabs button.on{color:var(--accent);font-weight:650}
 .it:first-child .trn .rail::before{display:none}
 .tlhome{margin-top:2px}
 .it.tmp .c{outline:1px dashed var(--ink3)}
+/* v5: giãn khoảng cách thanh chọn ngày */
+.chips{gap:26px;padding:10px 20px 0;margin-bottom:16px}
+.chip{padding:8px 2px 12px;line-height:1.35}
+.chip b{margin:2px 0}
+.dayhead{margin-top:0}
 </style>
 </head>
 <body>
@@ -728,11 +733,11 @@ let any = false, mode = '', rows = cs.map(c => {
 const w = WX[c + '|' + day.date];
 if (w === 0) return '';
 if (w) { any = true; mode = mode || w.m; } else wxGet(c, day.date);
-if (!w) return `<div class="w"><div class="e">·</div><div class="n"><b>${esc(c)}</b><div>${w === 0 ? 'Chưa tải được thời tiết' : 'Đang tải…'}</div></div></div>`;
+if (!w) return '';
 const [e, t] = wxInfo(w.c), rain = w.p != null ? `mưa ${w.p}%` : (w.mm != null ? `mưa ${w.mm} mm` : '');
 return `<div class="w"><div class="e">${e}</div><div class="n"><b>${esc(c)}</b><div>${t}${rain ? ' · ' + rain : ''}</div></div><div class="tp">${w.hi}° <span>/ ${w.lo}°</span></div></div>`;
 }).join('');
-if (cs.every(c => WX[c + '|' + day.date] === 0) || (!any && !navigator.onLine)) return '';
+if (!any) return '';
 const note = mode === 'hist' ? 'Chưa có dự báo cho ngày này, đang hiện thời tiết cùng ngày năm ngoái.' : mode === 'real' ? 'Thời tiết thực tế của ngày này.' : 'Dự báo từ Open-Meteo.';
 return `<div class="wx">${rows}</div>${any ? `<div class="wxnote">${note}</div>` : ''}`;
 }
@@ -742,11 +747,8 @@ let h = '';
 if (S.lastErr && S.pending.length) h += `<div class="banner">${I('alert')}<div>${esc(S.lastErr)}</div></div>`;
 if (ph.p === 'before') {
 const first = days[0], last = days[days.length-1];
-const cities = []; days.forEach(x => String(x.city).split(/→|⇄|\/|–| - /).forEach(c => { c = c.trim(); if (c && /^[A-ZĐ]/.test(c) && c.split(' ').length <= 3 && !cities.includes(c) && !/hà nội|tp\.?hcm/i.test(c)) cities.push(c); }));
 h += `<div class="card hero"><div class="k">Chuyến đi Nhật Bản bắt đầu sau</div><div class="big">${ph.left} ngày</div>
-<div class="sub">${dmy(first.date)} → ${dmy(last.date)} · ${days.length} ngày · 2 người</div>
-<div class="route">${cities.map(c => `<span>${esc(c)}</span>`).join('')}</div></div>`;
-h += budgetCard();
+<div class="sub">${dmy(first.date)} → ${dmy(last.date)} · ${days.length} ngày</div></div>`;
 h += attentionCard();
 h += todoPreview();
 h += dayPreview(first, 'Ngày đầu tiên');
@@ -755,10 +757,6 @@ const day = ph.day, rows = rowsOfDay(day.n);
 h += `<div class="card hero"><div class="k">Hôm nay · ${esc(day.weekday)} ${dmy(day.date)}</div><div class="big">${esc(day.city)}</div>
 ${wxCard(day)}</div>`;
 h += nextCard(rows);
-const todaySpent = rows.reduce((a,r) => a + spentOf(r), 0), todayPlan = rows.reduce((a,r) => a + (r.plan||0), 0);
-const t = d.budget.total || {};
-h += `<div class="grid2"><div class="stat"><div class="l">Hôm nay đã chi</div><div class="v">${shortV(todaySpent)}</div><div class="s">dự kiến ${shortV(todayPlan)} · ${yen(todaySpent)}</div></div>
-<div class="stat"><div class="l">Ngân sách còn lại</div><div class="v">${shortV(t.remain)}</div><div class="s">đã dùng ${esc(t.pct||'')}</div></div></div>`;
 h += dayTickets(day.date);
 h += hotelCard(day.date);
 h += dayPreview(day, 'Lịch hôm nay', true);
@@ -1091,7 +1089,7 @@ const todayDay = days.find(x => x.date && x.date === t);
 const plan = rows.reduce((a,r) => a + (r.plan||0), 0), spent = rows.reduce((a,r) => a + spentOf(r), 0);
 const WD = { 'hai':'T2','ba':'T3','tư':'T4','năm':'T5','sáu':'T6','bảy':'T7','chủ':'CN' };
 let h = `<div class="chips">${days.map(x => { const w = (x.weekday||'').toLowerCase().replace('thứ ','').split(/[ (]/)[0]; const wd = WD[w] || '';
-return `<button class="chip ${x.n===day.n?'on':''} ${x.date===t?'today':''}" data-day="${x.n}"><span>${esc(wd)}</span><b>${x.date ? dmy(x.date) : x.n}</b><span>Ngày ${x.n}</span></button>`; }).join('')}</div>`;
+return `<button class="chip ${x.n===day.n?'on':''} ${x.date===t?'today':''}" data-day="${x.n}"><span>${esc(wd)}</span><b>${x.date ? dmy(x.date) : 'Ngày ' + x.n}</b></button>`; }).join('')}</div>`;
 h += `<div class="card dayhead"><div class="tiny muted">Ngày ${day.n} · ${esc(day.weekday)} ${dmy(day.date)}${day.date===t?' · <b style="color:var(--accent)">Hôm nay</b>':''}${todayDay && todayDay.n !== day.n ? ` · <a class="link" data-day="${todayDay.n}">Về hôm nay</a>` : ''}</div>
 <div class="city">${esc(day.city)}</div>
 ${wxCard(day)}<div class="kv" style="margin-top:10px"><dt>Dự kiến</dt><dd>${vnd(plan)} <span class="faint">${yen(plan)}</span></dd><dt>Đã chi</dt><dd>${vnd(spent)}</dd></div></div>`;
