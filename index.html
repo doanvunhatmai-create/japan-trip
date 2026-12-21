@@ -475,12 +475,17 @@ if (b64) return b64;
 if (!S.cfg.url || !S.cfg.token) throw new Error('Chưa kết nối Google Sheet');
 const r = await (await fetch(S.cfg.url, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ token:S.cfg.token, file:name }), redirect:'follow', cache:'no-store' })).json();
 if (!r.ok) throw new Error(r.error || 'Không tải được voucher');
+if (typeof r.data !== 'string') throw new Error('Máy chủ Apps Script đang kết nối chưa có lệnh tải vé (bản cũ) – mở Cài đặt, kết nối lại bằng link mới');
 try { localStorage.setItem(k, r.data); } catch(e) {}
 return r.data;
 }
 async function loadVoucher(v){
 if (VC[v.file]) return VC[v.file];
-const b64 = await voucherData(v.file);
+const b64ok = s => typeof s === 'string' && s.length > 100 && /^[A-Za-z0-9+/=\s]+$/.test(s);
+let b64 = await voucherData(v.file);
+if (!b64ok(b64)) { localStorage.removeItem('jt_v_' + v.file); b64 = await voucherData(v.file, true); }
+if (!b64ok(b64)) throw new Error('Dữ liệu vé tải về bị lỗi – thử lại khi có mạng');
+b64 = b64.replace(/\s+/g, '');
 const buf = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 if (String.fromCharCode(...buf.slice(0,4)) !== 'JTV1') throw new Error('File voucher hỏng');
 const salt = buf.slice(4,20), iv = buf.slice(20,32), ct = buf.slice(32);
