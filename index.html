@@ -882,17 +882,19 @@ const x = ((D().stay||{}).transport||[]).find(y => String(y.row) === String(row)
 toast('Đang mở vé…'); let all; try { all = DEMO ? { demo:demoTicket() } : await loadVoucher({ file:'tickets' }); } catch(e) { toast(e.message || 'Không tải được vé (cần mạng lần đầu)', 'err'); return; }
 const d = all[tf.id]; if (!d) { toast('Chưa có vé cho chặng này', 'err'); return; }
 const kv = [['Ngày', d.date], ['Nhà xe / nguồn', d.op], ['Mã đơn Trip.com', d.orderNo], ['Giá', d.price]];
+const urls = (d.pdfs||[]).map(p => URL.createObjectURL(new Blob([Uint8Array.from(atob(p.b64), c => c.charCodeAt(0))], { type:'application/pdf' })));
 $('#overlay').innerHTML = `<div class="mask" id="mask"><div class="sheet" role="dialog" aria-label="Vé"><div class="grab"></div><h2>${esc(d.title)}</h2>
-<div class="card" style="text-align:center"><div class="tiny muted">${esc(d.bookingLabel)}</div><div class="vc-conf">${esc(d.booking)}</div>
+<div class="card" style="text-align:center"><div class="tiny muted">${esc(d.bookingLabel)}</div><div class="vc-conf">${esc(d.booking).replace(' / ', '<br>')}</div>
 ${d.pickupPhone ? `<div class="tiny muted" style="margin-top:8px">Số điện thoại nhận vé (máy 5489 hỏi)</div><div class="vc-conf" style="font-size:20px">${esc(d.pickupPhone)}</div>` : ''}
 ${(d.qrs||[]).map(q => `<div class="vc-qr">${q.svg}</div><div class="tiny muted">${esc(q.label)}</div>`).join('')}</div>
+${(d.pdfs||[]).length ? `<div class="card">${(d.pdfs||[]).map((p, i) => `<div class="btns" style="margin:0 0 8px"><a class="btn pri" href="${urls[i]}" target="_blank" rel="noopener">${I('ticket')}${esc(p.label)}</a><a class="btn plain" href="${urls[i]}" download="${esc(p.file)}">Lưu PDF</a></div>`).join('')}<div class="tiny muted">Bản e-ticket gốc từ email Japan Bus Online – đưa tài xế xem khi lên xe</div></div>` : ''}
 ${(d.segs||[]).map(g => `<div class="card small"><div class="title" style="font-size:15px">${esc(g.name)}</div><dl class="kv" style="margin:6px 0 0"><dt>Đi</dt><dd>${esc(g.dep)}</dd><dt>Đến</dt><dd>${esc(g.arr)}</dd><dt>Ghế</dt><dd><b>${esc(g.seats)}</b></dd></dl></div>`).join('')}
 <div class="card small"><div class="tiny muted" style="margin-bottom:4px">Cách dùng</div>${(d.how||[]).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}
 <dl class="kv" style="margin:8px 0 0">${kv.filter(k => k[1]).map(k => `<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')}</dl></div>
 <div class="btns">${(d.links||[]).map(l => `<a class="btn pri" href="${esc(l.url)}" target="_blank" rel="noopener">${I('ticket')}${esc(l.label)}</a>`).join('')}<button class="btn" id="vcClose">Đóng</button></div>
 ${(d.images||[]).map(src => `<img class="vc-pg" src="${src}" alt="Ảnh vé">`).join('')}
 </div></div>`;
-const close = () => { $('#overlay').innerHTML = ''; };
+const close = () => { $('#overlay').innerHTML = ''; urls.forEach(u => URL.revokeObjectURL(u)); };
 $('#vcClose').onclick = close; $('#mask').onclick = e => { if (e.target.id === 'mask') close(); };
 }
 /* Tải sẵn file voucher để mở được khi không có mạng */
