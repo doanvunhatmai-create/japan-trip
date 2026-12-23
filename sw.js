@@ -1,6 +1,6 @@
 // Lưu giao diện app trên máy để mở được khi không có mạng.
 // Dữ liệu chuyến đi nằm trong localStorage, không qua đây.
-const CACHE = 'japan-trip-v1';
+const CACHE = 'japan-trip-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   // Mạng trước (để nhận bản app mới), không có mạng thì dùng bản đã lưu.
   e.respondWith(
-    fetch(req).then(res => {
+    (req.mode === 'navigate' ? fetch(req.url, { cache: 'no-store' }) : fetch(req)).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html')))

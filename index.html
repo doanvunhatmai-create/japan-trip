@@ -752,8 +752,8 @@ const note = mode === 'hist' ? 'Chưa có dự báo cho ngày này, đang hiện
 return `<div class="wx">${rows}</div>${any ? `<div class="wxnote">${note}</div>` : ''}`;
 }
 /* ---------- Bản tin tự động (thời tiết, động đất, vé) ---------- */
-function bulletinBox(){
-let b; try { b = JSON.parse((S.data||{}).bulletin || ''); } catch(e) { return ''; }
+function bulletinBox(only){
+let b = only; if (!b) try { b = JSON.parse((S.data||{}).bulletin || ''); } catch(e) { return ''; }
 if (!b || !b.t || !b.h) return '';
 const lv = x => ['alert','watch'].includes(x) ? x : 'ok';
 const lab = { wx:'Thời tiết', quake:'Động đất', tix:'Vé & tàu xe', tip:'Lưu ý' };
@@ -762,6 +762,17 @@ const old = Date.now() - new Date(b.t).getTime() > 20 * 3600e3;
 return `<div class="bt ${lv(b.lv)}" role="status"><div class="bt-h">${I(lv(b.lv) === 'ok' ? 'check' : 'alert')}<b>${esc(b.h)}</b></div>
 ${(Array.isArray(b.items) ? b.items : []).slice(0,8).map(x => `<div class="bt-i ${lv(x.lv)}"><span>${esc(lab[x.k] || 'Lưu ý')}</span><div>${esc(x.x)}</div></div>`).join('')}
 <div class="wxnote">Bản tin tự động · ${m[4]} ngày ${m[3]}/${m[2]} (giờ Nhật)${old ? ' · <b>chưa có bản mới hơn, hãy tự kiểm tra lại</b>' : ''}</div></div>`;
+}
+/* Tab Lịch trình: chỉ các mục trong bản tin có nhắc đúng ngày đang xem */
+function bulletinDay(day){
+if (!day || !day.date) return '';
+if (day.date === todayISO()) return bulletinBox();
+let b; try { b = JSON.parse((S.data||{}).bulletin || ''); } catch(e) { return ''; }
+const p = day.date.split('-'), re = new RegExp('(^|\\D)0?' + (+p[2]) + '/0?' + (+p[1]) + '(?!\\d)');
+const xs = (Array.isArray(b && b.items) ? b.items : []).filter(x => re.test(String(x.x)) && (x.k !== 'quake' || x.lv === 'alert'));
+if (!xs.length) return '';
+const top = xs.some(x => x.lv === 'alert') ? 'alert' : xs.some(x => x.lv === 'watch') ? 'watch' : 'ok';
+return bulletinBox({ t:b.t, lv:top, h:top === 'ok' ? 'Lưu ý cho ngày này' : 'Cảnh báo cho ngày này', items:xs });
 }
 function viewHome(){
 const ph = phase(), days = tripDays(), d = D();
@@ -1114,7 +1125,7 @@ let h = `<div class="chips">${days.map(x => { const w = (x.weekday||'').toLowerC
 return `<button class="chip ${x.n===day.n?'on':''} ${x.date===t?'today':''}" data-day="${x.n}"><span>${esc(wd)}</span><b>${x.date ? dmy(x.date) : 'Ngày ' + x.n}</b></button>`; }).join('')}</div>`;
 h += `<div class="card dayhead"><div class="tiny muted">Ngày ${day.n} · ${esc(day.weekday)} ${dmy(day.date)}${day.date===t?' · <b style="color:var(--accent)">Hôm nay</b>':''}${todayDay && todayDay.n !== day.n ? ` · <a class="link" data-day="${todayDay.n}">Về hôm nay</a>` : ''}</div>
 <div class="city">${esc(day.city)}</div>
-${wxCard(day)}<div class="kv" style="margin-top:10px"><dt>Dự kiến</dt><dd>${vnd(plan)} <span class="faint">${yen(plan)}</span></dd><dt>Đã chi</dt><dd>${vnd(spent)}</dd></div></div>`;
+${wxCard(day)}${bulletinDay(day)}<div class="kv" style="margin-top:10px"><dt>Dự kiến</dt><dd>${vnd(plan)} <span class="faint">${yen(plan)}</span></dd><dt>Đã chi</dt><dd>${vnd(spent)}</dd></div></div>`;
 h += dayTickets(day.date);
 h += dayMapCard(day.n);
 const cats = [...new Set(rows.map(r => r.cat).filter(Boolean))];
@@ -1390,11 +1401,24 @@ $('#netBtn').onclick = () => sync(true);
 $('#fab').onclick = () => S.data && quickExpense();
 addEventListener('online', () => { renderNet(); sync(); });
 addEventListener('offline', renderNet);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { render(); sync(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { render(); sync(); checkUpdate(); } });
 setInterval(() => { if (S.pending.length) sync(); }, 60000);
 /* Thiết lập nhanh qua link: ...index.html#setup=<url>|<token> */
 (function(){ const h = decodeURIComponent(location.hash); let m = h.match(/^#setup=([^|]+)\|(.+)$/); const k = h.match(/^#k=([\w-]+)\.([\w-]+)$/); if (k) m = [0, 'https://script.google.com/macros/s/' + k[1] + '/exec', k[2]];
 if (m) { S.cfg.url = decodeURIComponent(m[1]); S.cfg.token = decodeURIComponent(m[2]); save(LS.cfg, S.cfg); history.replaceState(null, '', location.pathname); } })();
+/* Tự lấy bản app mới: so số bản trên máy chủ với bản đang chạy */
+const BUILD = '2026-12-23-2';
+async function checkUpdate(){
+if (DEMO || !navigator.onLine || !/^http/.test(location.protocol)) return;
+try {
+const t = await (await fetch(location.pathname, { cache:'reload' })).text();
+const m = t.match(/const BUILD = '([\w-]+)'/);
+if (!m || m[1] === BUILD || sessionStorage.getItem('jt_upd') === m[1]) return;
+if ($('#overlay').innerHTML || /INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName || '')) return;
+sessionStorage.setItem('jt_upd', m[1]); location.reload();
+} catch(e) {}
+}
+setTimeout(checkUpdate, 2500);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
 sync();
