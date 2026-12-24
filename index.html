@@ -375,6 +375,13 @@ nav.tabs button.on{color:var(--accent);font-weight:650}
 .bt-i[open] summary::after{transform:rotate(225deg)}
 .bt-i > div{padding:0 0 9px 15px;color:var(--ink2)}
 .bt .wxnote{color:var(--ink2)}
+.ck{margin-top:12px;border-radius:10px;background:var(--soft);padding:0 12px;font-size:13.5px}
+.ck summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
+.ck summary::-webkit-details-marker{display:none}
+.ck summary::after{content:'';margin-left:auto;width:7px;height:7px;border-right:1.6px solid var(--ink2);border-bottom:1.6px solid var(--ink2);transform:rotate(45deg) translate(-2px,-2px)}
+.ck[open] summary::after{transform:rotate(225deg)}
+.ck a{display:block;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);line-height:1.4}
+.ck a b{display:block;font-weight:600;color:var(--accent)}.ck a span{font-size:12px;color:var(--ink2)}
 /* v5: giãn khoảng cách thanh chọn ngày */
 .chips{gap:26px;padding:10px 20px 0;margin-bottom:16px}
 .chip{padding:8px 2px 12px;line-height:1.35}
@@ -781,6 +788,30 @@ if (!xs.length) return '';
 const top = xs.some(x => x.lv === 'alert') ? 'alert' : xs.some(x => x.lv === 'watch') ? 'watch' : 'ok';
 return bulletinBox({ t:b.t, lv:top, h:top === 'ok' ? 'Lưu ý cho ngày này' : 'Cảnh báo cho ngày này', items:xs });
 }
+/* ---------- Link tự kiểm tra tàu xe & cảnh báo, chọn theo vé và lịch của từng ngày ---------- */
+const JRW = 'https://global.trafficinfo.westjr.co.jp/en/', JRE = 'https://traininfo.jreast.co.jp/train_info/e/';
+const CHECK_TICKET = {
+fuji:[['Bus Shinjuku ⇄ Phú Sĩ: chuyến bị hủy', 'https://www.highwaybus.com/gp/info/serviceInfo', 'Tiếng Nhật · 運休 = hủy']],
+ueno:[['Shinkansen (JR East)', JRE + 'shinkansen.aspx', 'Tiếng Anh · xem dòng Hokuriku']],
+nagano:[['Shinkansen (JR East)', JRE + 'shinkansen.aspx', 'Tiếng Anh · xem dòng Hokuriku'], ['Shinkansen Hokuriku (JR West)', JRW + 'h_shinkansen', 'Tiếng Anh']],
+shirakawa:[['Bus Shirakawa-go: chuyến bị hủy (J-Bus)', 'https://secure.j-bus.co.jp/hon/Suspension', 'Tiếng Nhật · chọn nơi đi, nơi đến và ngày'], ['Bus Hokutetsu: tình trạng chạy xe', 'https://www.hokutetsu.co.jp/unkojoho/', 'Tiếng Nhật · 高速バス = bus cao tốc, 平常運行 = bình thường']],
+kyoto:[['Shinkansen Hokuriku (JR West)', JRW + 'h_shinkansen', 'Tiếng Anh'], ['Tàu Thunderbird (JR West)', JRW + 'express', 'Tiếng Anh']]
+};
+const CHECK_AREA = [
+[/tokyo/i, 'Tàu JR quanh Tokyo', JRE + 'kanto.aspx', 'Tiếng Anh'],
+[/kyoto|osaka|nara/i, 'Tàu JR vùng Kyoto, Osaka, Nara', JRW + 'kansai', 'Tiếng Anh']
+];
+function checkLinks(day){
+if (!day || !day.date || DEMO) return '';
+const xs = [], add = l => { if (!xs.some(x => x[1] === l[1])) xs.push(l); };
+allMoves().filter(x => x.date === day.date).forEach(x => {
+if (x.fixed) add(/narita/i.test(x.leg) ? ['Sân bay Narita', 'https://www.narita-airport.jp/en', 'Tiếng Anh'] : ['Sân bay Kansai', 'https://www.kansai-airport.or.jp/en/', 'Tiếng Anh']);
+const t = ticketFor(x); ((t && CHECK_TICKET[t.id]) || []).forEach(add);
+});
+CHECK_AREA.forEach(a => { if (a[0].test(day.city || '')) add(a.slice(1)); });
+add(['Thời tiết, tuyết, động đất, sóng thần', 'https://www.jma.go.jp/bosai/#lang=en&pattern=default', 'Cục Khí tượng Nhật · Tiếng Anh']);
+return `<details class="ck"><summary>Tự kiểm tra tàu xe & cảnh báo</summary>${xs.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener"><b>${esc(l[0])}</b><span>${esc(l[2])}</span></a>`).join('')}<a href="tel:05038162787"><b>Đường dây du khách 24/7: 050-3816-2787</b><span>Tiếng Anh, Trung, Hàn · gọi từ Nhật</span></a></details>`;
+}
 function viewHome(){
 const ph = phase(), days = tripDays(), d = D();
 let h = '';
@@ -796,14 +827,14 @@ h += dayPreview(first, 'Ngày đầu tiên');
 } else if (ph.p === 'during') {
 const day = ph.day, rows = rowsOfDay(day.n);
 h += `<div class="card hero"><div class="k">Hôm nay · ${esc(day.weekday)} ${dmy(day.date)}</div><div class="big">${esc(day.city)}</div>
-${wxCard(day)}${bulletinBox()}</div>`;
+${wxCard(day)}${bulletinBox()}${checkLinks(day)}</div>`;
 h += nextCard(rows);
 h += dayTickets(day.date);
 h += hotelCard(day.date);
 h += dayPreview(day, 'Lịch hôm nay', true);
 const nd = days.find(x => x.n === day.n + 1);
 h += todoPreview(2);
-if (nd) h += `<div class="sec">Ngày mai</div><div class="card"><div class="title">${esc(nd.city)}</div><div class="small muted">${esc(nd.highlights)}</div><div class="tiny faint" style="margin-top:4px">${esc(nd.transport)}</div></div>`;
+if (nd) h += `<div class="sec">Ngày mai</div><div class="card"><div class="title">${esc(nd.city)}</div><div class="small muted">${esc(nd.highlights)}</div><div class="tiny faint" style="margin-top:4px">${esc(nd.transport)}</div>${checkLinks(nd)}</div>`;
 } else if (ph.p === 'after') {
 const t = d.budget.total || {};
 h += `<div class="card hero"><div class="k">Chuyến đi đã kết thúc</div><div class="big">お疲れさま!</div><div class="sub">Tổng đã chi ${vnd(t.spent)}</div></div>`;
@@ -1140,7 +1171,7 @@ let h = `<div class="chips">${days.map(x => { const w = (x.weekday||'').toLowerC
 return `<button class="chip ${x.n===day.n?'on':''} ${x.date===t?'today':''}" data-day="${x.n}"><span>${esc(wd)}</span><b>${x.date ? dmy(x.date) : 'Ngày ' + x.n}</b></button>`; }).join('')}</div>`;
 h += `<div class="card dayhead"><div class="tiny muted">Ngày ${day.n} · ${esc(day.weekday)} ${dmy(day.date)}${day.date===t?' · <b style="color:var(--accent)">Hôm nay</b>':''}${todayDay && todayDay.n !== day.n ? ` · <a class="link" data-day="${todayDay.n}">Về hôm nay</a>` : ''}</div>
 <div class="city">${esc(day.city)}</div>
-${wxCard(day)}${bulletinDay(day)}<div class="kv" style="margin-top:10px"><dt>Dự kiến</dt><dd>${vnd(plan)} <span class="faint">${yen(plan)}</span></dd><dt>Đã chi</dt><dd>${vnd(spent)}</dd></div></div>`;
+${wxCard(day)}${bulletinDay(day)}${checkLinks(day)}<div class="kv" style="margin-top:10px"><dt>Dự kiến</dt><dd>${vnd(plan)} <span class="faint">${yen(plan)}</span></dd><dt>Đã chi</dt><dd>${vnd(spent)}</dd></div></div>`;
 h += dayTickets(day.date);
 h += dayMapCard(day.n);
 const cats = [...new Set(rows.map(r => r.cat).filter(Boolean))];
@@ -1422,7 +1453,7 @@ setInterval(() => { if (S.pending.length) sync(); }, 60000);
 (function(){ const h = decodeURIComponent(location.hash); let m = h.match(/^#setup=([^|]+)\|(.+)$/); const k = h.match(/^#k=([\w-]+)\.([\w-]+)$/); if (k) m = [0, 'https://script.google.com/macros/s/' + k[1] + '/exec', k[2]];
 if (m) { S.cfg.url = decodeURIComponent(m[1]); S.cfg.token = decodeURIComponent(m[2]); save(LS.cfg, S.cfg); history.replaceState(null, '', location.pathname); } })();
 /* Tự lấy bản app mới: so số bản trên máy chủ với bản đang chạy */
-const BUILD = '2026-12-24-1';
+const BUILD = '2026-12-24-2';
 async function checkUpdate(){
 if (DEMO || !navigator.onLine || !/^http/.test(location.protocol)) return;
 try {
