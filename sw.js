@@ -1,6 +1,6 @@
 // Lưu giao diện app trên máy để mở được khi không có mạng.
 // Dữ liệu chuyến đi nằm trong localStorage, không qua đây.
-const CACHE = 'japan-trip-v2';
+const CACHE = 'japan-trip-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -9,7 +9,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== 'jt-files').map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
