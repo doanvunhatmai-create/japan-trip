@@ -1203,7 +1203,7 @@ return `<div class="it ${r.tmp?'tmp':''} ${isNx?'nx':''}">${tr}<div class="t">${
 ${open ? `<div class="detail">
 ${r.transport ? `<div class="nl"><span class="muted">Di chuyển:</span> ${esc(r.transport)}</div>` : ''}
 ${lines(r.note).map(l => `<div class="nl">• ${esc(l)}</div>`).join('')}
-<dl class="kv"><dt>Dự kiến</dt><dd>${vnd(r.plan)} <span class="faint">${yen(r.plan)}</span></dd><dt>Thực tế</dt><dd>${vnd(r.actual)}</dd><dt>Trả bằng Suica</dt><dd>${vnd(r.suica)}</dd></dl>
+<dl class="kv"><dt>Dự kiến</dt><dd>${vnd(r.plan)} <span class="faint">${yen(r.plan)}</span></dd><dt>Thực tế</dt><dd>${vnd(r.actual)}</dd>${r.suica ? `<dt>Trả bằng Suica</dt><dd>${vnd(r.suica)}</dd>` : ''}</dl>
 <div class="btns"><a class="btn pri" href="${mapsUrl(r.place)}" target="_blank" rel="noopener">${I('map')}Chỉ đường</a><button class="btn ind" data-edit="${esc(r.row)}">${I('edit')}Sửa</button>
 ${!r.first ? `<button class="btn danger" data-del="${esc(r.row)}">${I('trash')}Xoá</button>` : ''}</div></div>` : ''}
 </div></div>`;
@@ -1236,8 +1236,6 @@ return h;
 /* ---------- Chi tiêu ---------- */
 function viewMoney(){
 const b = D().budget, t = b.total || {}, days = tripDays();
-const suicaDone = D().itin.rows.reduce((a,r) => a + (isDone(r.status) ? (r.suica||0) : 0), 0);
-const suicaPlan = D().itin.rows.reduce((a,r) => a + (r.suica||0), 0);
 let h = `<div class="grid2"><div class="stat"><div class="l">Tổng ngân sách</div><div class="v">${shortV(t.plan)}</div><div class="s">${yen(t.plan)}</div></div>
 <div class="stat"><div class="l">Còn lại</div><div class="v">${shortV(t.remain)}</div><div class="s">đã chi ${shortV(t.spent)} · ${esc(t.pct||'')}</div></div></div>`;
 h += `<div class="sec">Đổi tiền nhanh <span class="faint tiny">1¥ = ${rate().toLocaleString('vi-VN')} đ</span></div>
@@ -1245,7 +1243,6 @@ h += `<div class="sec">Đổi tiền nhanh <span class="faint tiny">1¥ = ${rate
 h += `<div class="sec">Theo hạng mục</div><div class="card">${(b.items||[]).map(x => { const p = x.plan ? Math.min(100, Math.round((x.spent||0)/x.plan*100)) : 0;
 return `<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="row" style="gap:8px"><div style="flex:1;min-width:0" class="small"><b style="font-weight:600">${esc(x.item)}</b></div><div class="small" style="white-space:nowrap">${shortV(x.spent)} <span class="faint">/ ${shortV(x.plan)}</span></div></div>
 <div class="bar ${p>=100?'ok':''}" style="margin-top:5px"><i style="width:${p}%"></i></div></div>`; }).join('').replace('border-top:1px solid var(--line)','')}</div>`;
-h += `<div class="sec">Suica</div><div class="card"><dl class="kv" style="margin:0"><dt>Đã quẹt (dòng hoàn thành)</dt><dd>${vnd(suicaDone)}</dd><dt>Dự kiến cả chuyến</dt><dd>${vnd(suicaPlan)}</dd></dl></div>`;
 h += `<div class="sec">Theo ngày</div><div class="card"><table class="tbl">${days.map(x => { const rs = rowsOfDay(x.n);
 const p = rs.reduce((a,r) => a + (r.plan||0), 0), s = rs.reduce((a,r) => a + spentOf(r), 0);
 return `<tr data-goday="${x.n}"><td><b style="font-weight:600">${dmy(x.date)}</b> <span class="muted">${esc(x.city)}</span></td><td class="n">${shortV(s)}<div class="tiny faint">/ ${shortV(p)}</div></td></tr>`; }).join('')}</table></div>`;
@@ -1356,15 +1353,14 @@ openSheet('Ghi chi tiêu', [
 { k:'day', label:'Ngày', type:'select', options:days.map(x => `${x.n} · ${dmy(x.date)} ${x.city}`), value:(() => { const x = days.find(y => y.n === day); return `${x.n} · ${dmy(x.date)} ${x.city}`; })() },
 { k:'place', label:'Chi cho', ph:'Ramen Ichiran, vé tàu…' },
 { k:'cat', label:'Danh mục', type:'select', options:o.cats, value:o.cats.find(c => /ăn/i.test(c)) || o.cats[0] },
-{ k:'amount', label:'Số tiền', type:'number', hint:'Nhập số tiền' },
-{ k:'pay', label:'Trả bằng', type:'select', options:['Tiền mặt / thẻ','Suica'], value:'Tiền mặt / thẻ' }
+{ k:'amount', label:'Số tiền', type:'number', hint:'Nhập số tiền' }
 ], out => {
 if (!out.place || !out.amount) { toast('Nhập nội dung và số tiền','err'); return false; }
 const n = Number(out.day.split(' ')[0]);
 const done = o.st.find(s => isDone(s)) || 'Hoàn thành';
 const pad2 = x => String(x).padStart(2,'0'); const dt = new Date();
 const v = { time: pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()), place: out.place, cat: out.cat, status: done };
-if (out.pay === 'Suica') { v.suica = out.amount; v.transport = 'Suica'; } else v.actual = out.amount;
+v.actual = out.amount;
 commit({ type:'addItin', day:n, values:v });
 });
 }
@@ -1471,7 +1467,7 @@ setInterval(() => { if (S.pending.length) sync(); }, 60000);
 (function(){ const h = decodeURIComponent(location.hash); let m = h.match(/^#setup=([^|]+)\|(.+)$/); const k = h.match(/^#k=([\w-]+)\.([\w-]+)$/); if (k) m = [0, 'https://script.google.com/macros/s/' + k[1] + '/exec', k[2]];
 if (m) { S.cfg.url = decodeURIComponent(m[1]); S.cfg.token = decodeURIComponent(m[2]); save(LS.cfg, S.cfg); history.replaceState(null, '', location.pathname); } })();
 /* Tự lấy bản app mới: so số bản trên máy chủ với bản đang chạy */
-const BUILD = '2026-12-26-1';
+const BUILD = '2026-12-28-1';
 async function checkUpdate(){
 if (DEMO || !navigator.onLine || !/^http/.test(location.protocol)) return;
 try {
