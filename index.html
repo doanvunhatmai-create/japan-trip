@@ -375,6 +375,15 @@ nav.tabs button.on{color:var(--accent);font-weight:650}
 .bt-i[open] summary::after{transform:rotate(225deg)}
 .bt-i > div{padding:0 0 9px 15px;color:var(--ink2)}
 .bt .wxnote{color:var(--ink2)}
+.cxi+.cxi{border-top:1px solid var(--line)}
+.cxh{display:block;width:100%;padding:11px 0;background:none;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.cxh .row{display:flex;align-items:center}.cxh b{flex:1;min-width:0;font-weight:600}
+.cxa{flex:none;width:7px;height:7px;margin:0 3px 0 4px;border-right:1.6px solid var(--ink2);border-bottom:1.6px solid var(--ink2);transform:rotate(45deg) translate(-2px,-2px)}.cxa.up{transform:rotate(225deg)}
+.cxd{padding:0 0 10px}
+.cxg{display:flex;justify-content:space-between;padding:10px 0 2px;font-size:12px;color:var(--ink2)}.cxg b{color:var(--accent);font-weight:600}
+.cxr{display:flex;gap:12px;justify-content:space-between;padding:7px 0;font-size:14px;line-height:1.35}
+.cxr>span:first-child{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cxr .n{white-space:nowrap;text-align:right}.cxr small{display:block;font-size:12px;color:var(--ink2)}
 .ck{margin-top:12px;border-radius:10px;background:var(--soft);padding:0 12px;font-size:13.5px}
 .ck summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
 .ck summary::-webkit-details-marker{display:none}
@@ -1234,15 +1243,34 @@ ${x.fixed ? '' : `<dl class="kv"><dt>Giá</dt><dd>${vnd(x.price)} <span class="f
 return h;
 }
 /* ---------- Chi tiêu ---------- */
+function budgetEntries(x){
+const n = String(x.item||'').toLowerCase(), rows = cs => (D().itin.rows||[]).filter(r => spentOf(r) > 0 && cs.includes(String(r.cat||'').trim().toLowerCase()))
+.map(r => { const d = tripDays().find(y => y.n === r.day); return { date:d ? d.date : '', name:lines(String(r.place||'').split('\n')[0])[0] || r.place, v:spentOf(r), row:r.row }; });
+if (/^chỗ ở|khách sạn/.test(n)) return (D().stay.hotels||[]).filter(h => h.actual).map(h => ({ date:h.checkin, name:lines(h.name)[0] || h.city, v:h.actual, sub:h.city + (h.nights ? ' · ' + h.nights + ' đêm' : '') }));
+if (/^di chuyển/.test(n)) return rows(['di chuyển']);
+if (/^ăn uống/.test(n)) return rows(['ăn uống']);
+if (/^mua sắm/.test(n)) return rows(['mua sắm','tham quan']);
+return null;
+}
+function budgetDetail(x){
+const es = budgetEntries(x);
+if (!es) return `<div class="cxd"><div class="cxr"><span>Đã thanh toán trước chuyến đi</span><span class="n">${vnd(x.spent)}</span></div></div>`;
+if (!es.length) return `<div class="cxd"><div class="tiny muted" style="padding:10px 0">Chưa có khoản nào</div></div>`;
+const rest = Math.round((x.spent||0) - es.reduce((a,e) => a + e.v, 0));
+const ds = [...new Set(es.map(e => e.date))].sort();
+return `<div class="cxd">${ds.map(d => { const g = es.filter(e => e.date === d);
+return `<div class="cxg"><b>${dmy(d) || 'Khác'}</b><span>${g.length > 1 ? vnd(g.reduce((a,e) => a + e.v, 0)) : ''}</span></div>${g.map(e => `<div class="cxr" ${e.row ? `data-edit="${esc(e.row)}" role="button"` : ''}><span>${esc(e.name)}${e.sub ? `<small>${esc(e.sub)}</small>` : ''}</span><span class="n">${vnd(e.v)}<small>${yen(e.v)}</small></span></div>`).join('')}`; }).join('')}
+${rest > 1000 ? `<div class="cxr"><span>Khoản khác</span><span class="n">${vnd(rest)}</span></div>` : ''}</div>`;
+}
 function viewMoney(){
 const b = D().budget, t = b.total || {}, days = tripDays();
 let h = `<div class="grid2"><div class="stat"><div class="l">Tổng ngân sách</div><div class="v">${shortV(t.plan)}</div><div class="s">${yen(t.plan)}</div></div>
 <div class="stat"><div class="l">Còn lại</div><div class="v">${shortV(t.remain)}</div><div class="s">đã chi ${shortV(t.spent)} · ${esc(t.pct||'')}</div></div></div>`;
 h += `<div class="sec">Đổi tiền nhanh <span class="faint tiny">1¥ = ${rate().toLocaleString('vi-VN')} đ</span></div>
-<div class="card"><div class="conv"><input id="cvJ" inputmode="decimal" placeholder="¥ 1,000"><span class="muted">${I('swap')}</span><input id="cvV" inputmode="decimal" placeholder="162.000 đ"></div></div>`;
-h += `<div class="sec">Theo hạng mục</div><div class="card">${(b.items||[]).map(x => { const p = x.plan ? Math.min(100, Math.round((x.spent||0)/x.plan*100)) : 0;
-return `<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="row" style="gap:8px"><div style="flex:1;min-width:0" class="small"><b style="font-weight:600">${esc(x.item)}</b></div><div class="small" style="white-space:nowrap">${shortV(x.spent)} <span class="faint">/ ${shortV(x.plan)}</span></div></div>
-<div class="bar ${p>=100?'ok':''}" style="margin-top:5px"><i style="width:${p}%"></i></div></div>`; }).join('').replace('border-top:1px solid var(--line)','')}</div>`;
+<div class="card"><div class="conv"><input id="cvJ" inputmode="decimal" placeholder="¥ 1,000"><span class="muted">${I('swap')}</span><input id="cvV" inputmode="decimal" placeholder="${Math.round(rate()*1000).toLocaleString('vi-VN')} đ"></div></div>`;
+h += `<div class="sec">Theo hạng mục</div><div class="card cx">${(b.items||[]).map((x, i) => { const p = x.plan ? Math.min(100, Math.round((x.spent||0)/x.plan*100)) : 0, k = 'bud' + i, op = !!S.open[k];
+return `<div class="cxi"><button class="cxh" data-open="${k}" aria-expanded="${op}"><span class="row" style="gap:8px"><b class="small">${esc(x.item)}</b><span class="small" style="white-space:nowrap">${shortV(x.spent)} <span class="faint">/ ${shortV(x.plan)}</span></span><i class="cxa ${op?'up':''}"></i></span>
+<span class="bar ${p>=100?'ok':''}" style="display:block;margin-top:5px"><i style="width:${p}%"></i></span></button>${op ? budgetDetail(x) : ''}</div>`; }).join('')}</div>`;
 h += `<div class="sec">Theo ngày</div><div class="card"><table class="tbl">${days.map(x => { const rs = rowsOfDay(x.n);
 const p = rs.reduce((a,r) => a + (r.plan||0), 0), s = rs.reduce((a,r) => a + spentOf(r), 0);
 return `<tr data-goday="${x.n}"><td><b style="font-weight:600">${dmy(x.date)}</b> <span class="muted">${esc(x.city)}</span></td><td class="n">${shortV(s)}<div class="tiny faint">/ ${shortV(p)}</div></td></tr>`; }).join('')}</table></div>`;
@@ -1467,7 +1495,7 @@ setInterval(() => { if (S.pending.length) sync(); }, 60000);
 (function(){ const h = decodeURIComponent(location.hash); let m = h.match(/^#setup=([^|]+)\|(.+)$/); const k = h.match(/^#k=([\w-]+)\.([\w-]+)$/); if (k) m = [0, 'https://script.google.com/macros/s/' + k[1] + '/exec', k[2]];
 if (m) { S.cfg.url = decodeURIComponent(m[1]); S.cfg.token = decodeURIComponent(m[2]); save(LS.cfg, S.cfg); history.replaceState(null, '', location.pathname); } })();
 /* Tự lấy bản app mới: so số bản trên máy chủ với bản đang chạy */
-const BUILD = '2026-12-28-1';
+const BUILD = '2026-12-28-2';
 async function checkUpdate(){
 if (DEMO || !navigator.onLine || !/^http/.test(location.protocol)) return;
 try {
