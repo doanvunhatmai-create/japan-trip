@@ -1250,9 +1250,9 @@ function budgetEntries(x){
 const n = String(x.item||'').toLowerCase(), rows = cs => (D().itin.rows||[]).filter(r => spentOf(r) > 0 && cs.includes(String(r.cat||'').trim().toLowerCase()))
 .map(r => { const d = tripDays().find(y => y.n === r.day); return { date:d ? d.date : '', name:lines(String(r.place||'').split('\n')[0])[0] || r.place, v:spentOf(r), row:r.row }; });
 if (/^chỗ ở|khách sạn/.test(n)) return (D().stay.hotels||[]).filter(h => h.actual).map(h => ({ date:h.checkin, name:lines(h.name)[0] || h.city, v:h.actual, sub:h.city + (h.nights ? ' · ' + h.nights + ' đêm' : '') }));
-if (/^di chuyển/.test(n)) return rows(['di chuyển']);
+if (/^di chuyển/.test(n)) return rows(['di chuyển','tham quan']);
 if (/^ăn uống/.test(n)) return rows(['ăn uống']);
-if (/^mua sắm/.test(n)) return rows(['mua sắm','tham quan']);
+if (/^mua sắm/.test(n)) return rows(['mua sắm']);
 return null;
 }
 const expRow = e => `<div class="cxr" ${e.row ? `data-edit="${esc(e.row)}" role="button"` : ''}><span>${esc(e.name)}${e.sub ? `<small>${esc(e.sub)}</small>` : ''}</span><span class="n">${vnd(e.v)}<small>${yen(e.v)}</small></span></div>`;
@@ -1391,10 +1391,11 @@ const o = itinOpts();
 openSheet('Ghi chi tiêu', [
 { k:'day', label:'Ngày', type:'select', options:days.map(x => `${x.n} · ${dmy(x.date)} ${x.city}`), value:(() => { const x = days.find(y => y.n === day); return `${x.n} · ${dmy(x.date)} ${x.city}`; })() },
 { k:'place', label:'Chi cho', ph:'Ramen Ichiran, vé tàu…' },
-{ k:'cat', label:'Danh mục', type:'select', options:o.cats, value:o.cats.find(c => /ăn/i.test(c)) || o.cats[0] },
+{ k:'cat', label:'Danh mục', type:'select', options:o.cats, value:'', blank:true },
 { k:'amount', label:'Số tiền', type:'number', hint:'Nhập số tiền' }
 ], out => {
 if (!out.place || !out.amount) { toast('Nhập nội dung và số tiền','err'); return false; }
+if (!out.cat) { toast('Chọn danh mục','err'); return false; }
 const n = Number(out.day.split(' ')[0]);
 const done = o.st.find(s => isDone(s)) || 'Hoàn thành';
 const pad2 = x => String(x).padStart(2,'0'); const dt = new Date();
@@ -1508,7 +1509,7 @@ setInterval(() => { if (S.pending.length) sync(); }, 60000);
 (function(){ const h = decodeURIComponent(location.hash); let m = h.match(/^#setup=([^|]+)\|(.+)$/); const k = h.match(/^#k=([\w-]+)\.([\w-]+)$/); if (k) m = [0, 'https://script.google.com/macros/s/' + k[1] + '/exec', k[2]];
 if (m) { S.cfg.url = decodeURIComponent(m[1]); S.cfg.token = decodeURIComponent(m[2]); save(LS.cfg, S.cfg); history.replaceState(null, '', location.pathname); } })();
 /* Tự lấy bản app mới: so số bản trên máy chủ với bản đang chạy */
-const BUILD = '2026-12-28-3';
+const BUILD = '2026-12-29-1';
 async function checkUpdate(){
 if (DEMO || !navigator.onLine || !/^http/.test(location.protocol)) return;
 try {
